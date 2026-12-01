@@ -24,15 +24,16 @@ are in [AsanCrashesReports](./AsanCrashesReports).
 
 | # | Vulnerability | Component | Type | CVSS 4.0 | CVSS 3.1 | Fix commit (master) |
 |---|---|---|---|---|---|---|
-| 1 | EMDF footer heap over-read | `libavcodec/dovi_rpudec.c`, `cbs_av1_syntax_template.c` | Heap OOB read (CWE-125) | 6.8 | 5.5 | [`e2bc6d88cd`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/e2bc6d88cd68184288c16570e04881c3a426a05a) |
-| 2 | Missing RPU accepted as valid | `libavcodec/bsf/dovi_rpu.c` | Invalid pointer read (CWE-476) | 6.8 | 5.5 | [`534f16d866`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/534f16d866c732a85c34ac576d66d578669578f1) |
-| 3 | Unbounded type-2 RPU fields | `libavcodec/dovi_rpudec.c`, `dovi_rpuenc.c` | Global OOB read, integer overflow (CWE-125, CWE-190) | 6.8 | 5.5 | [`79e10e5196`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/79e10e51960f848b82c597c540087bcc66aa6e17), [`f1ed338541`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/f1ed338541d7596f5cd7721288049745ec5265f5) |
-| 4 | Unchecked `vdr_rpu_id` | `libavcodec/dovi_rpuenc.c` | Heap OOB write (CWE-787) | 7.3 | 7.0 | [`372a611913`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/372a611913e6e2ba3d0fe859a00934f974f7d003) |
-| 5 | DCT reads past its input | `libavfilter/af_arnndn.c` | Stack OOB read (CWE-125) | 4.8 | 3.3 | [`e38b5d15bd`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/e38b5d15bd93585f96c75e31e2dd1e1fe9294d05) |
-| 6 | Zero block size on small frames | `libavfilter/vf_xpsnr.c` | Divide by zero (CWE-369) | 6.8 | 5.5 | [`06fd4fd0e7`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/06fd4fd0e787e819fd697dc687efe7f7eae798c8) |
+| 1 | EMDF footer heap over-read | `libavcodec/dovi_rpudec.c`, `cbs_av1_syntax_template.c` | Heap OOB read (CWE-125) | 7.1 High | 6.5 Medium | [`e2bc6d88cd`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/e2bc6d88cd68184288c16570e04881c3a426a05a) |
+| 2 | Missing RPU accepted as valid | `libavcodec/bsf/dovi_rpu.c` | Invalid pointer read (CWE-476) | 7.1 High | 6.5 Medium | [`534f16d866`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/534f16d866c732a85c34ac576d66d578669578f1) |
+| 3 | Unbounded type-2 RPU fields | `libavcodec/dovi_rpudec.c`, `dovi_rpuenc.c` | Global OOB read, integer overflow (CWE-125, CWE-190) | 7.1 High | 6.5 Medium | [`79e10e5196`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/79e10e51960f848b82c597c540087bcc66aa6e17), [`f1ed338541`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/f1ed338541d7596f5cd7721288049745ec5265f5) |
+| 4 | Unchecked `vdr_rpu_id` | `libavcodec/dovi_rpuenc.c` | Heap OOB write (CWE-787) | 7.7 High | 7.5 High | [`372a611913`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/372a611913e6e2ba3d0fe859a00934f974f7d003) |
+| 5 | DCT reads past its input | `libavfilter/af_arnndn.c` | Stack OOB read (CWE-125) | 5.3 Medium | 4.3 Medium | [`e38b5d15bd`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/e38b5d15bd93585f96c75e31e2dd1e1fe9294d05) |
+| 6 | Zero block size on small frames | `libavfilter/vf_xpsnr.c` | Divide by zero (CWE-369) | 7.1 High | 6.5 Medium | [`06fd4fd0e7`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/06fd4fd0e787e819fd697dc687efe7f7eae798c8) |
 
 CVSS 4.0 and 3.1 scores are our own assessment; no CNA has scored these bugs
-yet. They follow how NVD usually scores FFmpeg crashes from crafted input (local
+yet. Following CVSS guidance for libraries, they assume the reasonable worst-case
+deployment: a service processing media received over the network (network
 attack vector, no privileges, user interaction required).
 
 ## Included vulnerabilities
@@ -52,8 +53,8 @@ attack vector, no privileges, user interaction required).
      "avcodec/cbs_av1: pad the ITU-T T.35 payload buffer"
    - Fix location: `libavcodec/cbs_av1_syntax_template.c`, `metadata_itut_t35()`: the
      payload buffer is allocated with `AV_INPUT_BUFFER_PADDING_SIZE` extra zeroed bytes
-   - CVSS 4.0: 6.8 (`CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N`)
-   - CVSS 3.1: 5.5 (`AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H`)
+   - CVSS 4.0: 7.1 High (`CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N`)
+   - CVSS 3.1: 6.5 Medium (`AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H`)
    - Crashes: [bug1_dovi_emdf_footer](./AsanCrashesReports/bug1_dovi_emdf_footer)
 
 2. **Dolby Vision `dovi_rpu` bitstream filter: "no RPU" treated as valid**
@@ -68,8 +69,8 @@ attack vector, no privileges, user interaction required).
      "avcodec/bsf/dovi_rpu: handle update_rpu() returning no RPU"
    - Fix location: `libavcodec/bsf/dovi_rpu.c`, `dovi_rpu_update_fragment_hevc()` and
      `dovi_rpu_update_fragment_av1()` now handle the no-RPU case
-   - CVSS 4.0: 6.8 (`CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N`)
-   - CVSS 3.1: 5.5 (`AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H`)
+   - CVSS 4.0: 7.1 High (`CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N`)
+   - CVSS 3.1: 6.5 Medium (`AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H`)
    - Crashes: [bug2_dovi_no_rpu](./AsanCrashesReports/bug2_dovi_no_rpu)
 
 3. **Dolby Vision type-2 RPU: unbounded fields reach the RPU generator**
@@ -89,8 +90,8 @@ attack vector, no privileges, user interaction required).
    - Fix location: `libavcodec/dovi_rpudec.c` rejects partition counts outside
      1–65535; `libavcodec/dovi_rpuenc.c` validates partitions, pivots, polynomial and
      MMR orders and coefficient ranges before generation
-   - CVSS 4.0: 6.8 (`CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N`)
-   - CVSS 3.1: 5.5 (`AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H`)
+   - CVSS 4.0: 7.1 High (`CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N`)
+   - CVSS 3.1: 6.5 Medium (`AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H`)
    - Crashes: [bug3_dovi_type2_fields](./AsanCrashesReports/bug3_dovi_type2_fields)
 
 4. **Dolby Vision RPU generator: heap out-of-bounds write through `vdr_rpu_id`**
@@ -107,8 +108,8 @@ attack vector, no privileges, user interaction required).
      "avcodec/dovi_rpuenc: validate vdr_rpu_id from the input metadata"
    - Fix location: `libavcodec/dovi_rpuenc.c`, `ff_dovi_rpu_generate()` rejects IDs
      above `DOVI_MAX_DM_ID` with `AVERROR_INVALIDDATA`
-   - CVSS 4.0: 7.3 (`CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N`)
-   - CVSS 3.1: 7.0 (`AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H`)
+   - CVSS 4.0: 7.7 High (`CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N`)
+   - CVSS 3.1: 7.5 High (`AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H`)
    - Crashes: [bug4_dovi_vdr_rpu_id](./AsanCrashesReports/bug4_dovi_vdr_rpu_id)
 
 5. **arnndn: DCT stack out-of-bounds read**
@@ -122,8 +123,8 @@ attack vector, no privileges, user interaction required).
      "avfilter/af_arnndn: pad the DCT input buffers to the read length"
    - Fix location: `libavfilter/af_arnndn.c`, `Ly` and `Exp` enlarged to
      `FFALIGN(NB_BANDS, 4)` entries with the extra entries zeroed
-   - CVSS 4.0: 4.8 (`CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N`)
-   - CVSS 3.1: 3.3 (`AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L`)
+   - CVSS 4.0: 5.3 Medium (`CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N`)
+   - CVSS 3.1: 4.3 Medium (`AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L`)
    - Crashes: [bug5_arnndn](./AsanCrashesReports/bug5_arnndn)
 
 6. **XPSNR: divide by zero on small frames**
@@ -143,8 +144,8 @@ attack vector, no privileges, user interaction required).
      "avfilter/vf_xpsnr: avoid a zero block size on small frames"
    - Fix location: `libavfilter/vf_xpsnr.c`, block size clamped with `FFMAX(1, ...)`
      in `get_wsse()` and `do_xpsnr()`
-   - CVSS 4.0: 6.8 (`CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N`)
-   - CVSS 3.1: 5.5 (`AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H`)
+   - CVSS 4.0: 7.1 High (`CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N`)
+   - CVSS 3.1: 6.5 Medium (`AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H`)
    - Crashes: [bug6_xpsnr](./AsanCrashesReports/bug6_xpsnr)
 
 For all crashes, see [Full crashes](./AsanCrashesReports/Asan_Full_crashes_ffmpeg_bugs.txt).
