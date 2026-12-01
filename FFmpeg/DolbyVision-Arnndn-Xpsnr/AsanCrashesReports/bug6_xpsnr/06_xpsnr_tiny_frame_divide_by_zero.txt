@@ -1,0 +1,31 @@
+****** Bug 6: XPSNR tiny-frame divide by zero (SIGFPE) ******
+===== 06 XPSNR tiny-frame divide by zero FPE =====
+
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==65==ERROR: AddressSanitizer: FPE on unknown address 0x648650e29f2d (pc 0x648650e29f2d bp 0x7585dccd17d0 sp 0x7585dccd14c0 T32)
+    #0 0x648650e29f2d in do_xpsnr ffmpeg/libavfilter/vf_xpsnr.c:403:41
+    #1 0x648650affbad in ff_framesync_activate ffmpeg/libavfilter/framesync.c:364:11
+    #2 0x648650ac6591 in ff_filter_activate ffmpeg/libavfilter/avfilter.c:1456:26
+    #3 0x648650ad8ab5 in push_frame ffmpeg/libavfilter/buffersrc.c:201:15
+    #4 0x648650ad7f46 in av_buffersrc_add_frame_flags ffmpeg/libavfilter/buffersrc.c:273:15
+    #5 0x648650a07113 in send_frame ffmpeg/fftools/ffmpeg_filter.c:3227:11
+    #6 0x648650a07113 in filter_thread ffmpeg/fftools/ffmpeg_filter.c:3365:19
+    #7 0x648650a3dc64 in task_wrapper ffmpeg/fftools/ffmpeg_sched.c:2694:11
+    #8 0x6486509a48bc in asan_thread_start(void*) asan_interceptors.cpp.o
+    #9 0x758603a9caa3 in start_thread nptl/pthread_create.c:447:8
+    #10 0x758603b29c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: FPE ffmpeg/libavfilter/vf_xpsnr.c:403:41 in do_xpsnr
+Thread T32 (fc0) created by T0 here:
+    #0 0x64865098c745 in pthread_create (ffmpeg/ffmpeg+0x6b5745) (BuildId: 417e8d32e7e985781653d7e116c06554aeb55233)
+    #1 0x648650a388af in task_start ffmpeg/fftools/ffmpeg_sched.c:415:11
+    #2 0x648650a38407 in sch_start ffmpeg/fftools/ffmpeg_sched.c:1751:15
+    #3 0x648650a672dc in transcode ffmpeg/fftools/ffmpeg.c:896:11
+    #4 0x648650a672dc in main ffmpeg/fftools/ffmpeg.c:1031:11
+    #5 0x758603a2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x758603a2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x64865090bf84 in _start (ffmpeg/ffmpeg+0x634f84) (BuildId: 417e8d32e7e985781653d7e116c06554aeb55233)
+
+==65==ABORTING

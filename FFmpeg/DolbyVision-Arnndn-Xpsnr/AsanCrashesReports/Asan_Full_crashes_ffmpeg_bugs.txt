@@ -1,0 +1,792 @@
+****** Bug 1: Dolby Vision AV1 dovi_rpu BSF, EMDF footer heap OOB read ******
+ffmpeg version git-2026-04-19-4af27ba Copyright (c) 2000-2026 the FFmpeg developers
+  built with Ubuntu clang version 18.1.3 (1ubuntu1)
+  configuration: --cc=clang --cxx=clang++ --extra-cflags='-fsanitize=address -fno-omit-frame-pointer -g -O1' --extra-ldflags='-fsanitize=address' --disable-x86asm --disable-doc --enable-small --disable-stripping
+  libavutil      60. 30.100 / 60. 30.100
+  libavcodec     62. 30.100 / 62. 30.100
+  libavformat    62. 13.102 / 62. 13.102
+  libavdevice    62.  4.100 / 62.  4.100
+  libavfilter    11. 15.101 / 11. 15.101
+  libswscale      9.  7.100 /  9.  7.100
+  libswresample   6.  4.100 /  6.  4.100
+Splitting the commandline.
+Reading option '-v' ... matched as option 'v' (set logging level) with argument 'trace'.
+Reading option '-i' ... matched as input url with argument 'reports/crashes/01_dovi_av1_bsf_heap_oob_read/proof/cli_mp4_poc/av1_dovi_cli_poc.mp4'.
+Reading option '-map' ... matched as option 'map' (set input stream mapping) with argument '0:v:0'.
+Reading option '-c' ... matched as option 'c' (select encoder/decoder ('copy' to copy stream without reencoding)) with argument 'copy'.
+Reading option '-bsf:v' ... matched as option 'bsf' (A comma-separated list of bitstream filters) with argument 'dovi_rpu'.
+Reading option '-f' ... matched as option 'f' (force container format (auto-detected otherwise)) with argument 'null'.
+Reading option '-' ... matched as output url.
+Finished splitting the commandline.
+Parsing a group of options: global .
+Applying option v (set logging level) with argument trace.
+Successfully parsed a group of options.
+Parsing a group of options: input url reports/crashes/01_dovi_av1_bsf_heap_oob_read/proof/cli_mp4_poc/av1_dovi_cli_poc.mp4.
+Successfully parsed a group of options.
+Opening an input file: reports/crashes/01_dovi_av1_bsf_heap_oob_read/proof/cli_mp4_poc/av1_dovi_cli_poc.mp4.
+[in#0 @ 0x517000000080] Opening 'reports/crashes/01_dovi_av1_bsf_heap_oob_read/proof/cli_mp4_poc/av1_dovi_cli_poc.mp4' for reading
+[file @ 0x5120000001c0] Setting default whitelist 'file,crypto,data'
+Probing mov,mp4,m4a,3gp,3g2,mj2 score:100 size:679
+[in#0 @ 0x517000000080] Format mov,mp4,m4a,3gp,3g2,mj2 probed with size=2048 and score=100
+[in#0 @ 0x517000000080] type:'ftyp' parent:'root' sz: 32 8 679
+[in#0 @ 0x517000000080] ISO: File Type Major Brand: isom
+[in#0 @ 0x517000000080] type:'mdat' parent:'root' sz: 32 40 679
+[in#0 @ 0x517000000080] type:'moov' parent:'root' sz: 615 72 679
+[in#0 @ 0x517000000080] type:'mvhd' parent:'moov' sz: 108 8 607
+[in#0 @ 0x517000000080] time scale = 90000
+[in#0 @ 0x517000000080] type:'trak' parent:'moov' sz: 499 116 607
+[in#0 @ 0x517000000080] type:'tkhd' parent:'trak' sz: 92 8 491
+[in#0 @ 0x517000000080] type:'mdia' parent:'trak' sz: 399 100 491
+[in#0 @ 0x517000000080] type:'mdhd' parent:'mdia' sz: 32 8 391
+[in#0 @ 0x517000000080] type:'hdlr' parent:'mdia' sz: 45 40 391
+[in#0 @ 0x517000000080] ctype=[0][0][0][0]
+[in#0 @ 0x517000000080] stype=vide
+[in#0 @ 0x517000000080] type:'minf' parent:'mdia' sz: 314 85 391
+[in#0 @ 0x517000000080] type:'vmhd' parent:'minf' sz: 20 8 306
+[in#0 @ 0x517000000080] type:'dinf' parent:'minf' sz: 36 28 306
+[in#0 @ 0x517000000080] type:'dref' parent:'dinf' sz: 28 8 28
+[in#0 @ 0x517000000080] Unknown dref type 0x206c7275 size 12
+[in#0 @ 0x517000000080] type:'stbl' parent:'minf' sz: 250 64 306
+[in#0 @ 0x517000000080] type:'stsd' parent:'stbl' sz: 146 8 242
+[in#0 @ 0x517000000080] size=130 4CC=av01 codec_type=0
+[in#0 @ 0x517000000080] type:'av1C' parent:'stsd' sz: 12 8 44
+[in#0 @ 0x517000000080] type:'dvvC' parent:'stsd' sz: 32 20 44
+[in#0 @ 0x517000000080] DOVI in dvcC/dvvC/dvwC box, version: 1.0, profile: 10, level: 9, rpu flag: 1, el flag: 0, bl flag: 1, compatibility id: 1, compression: 3
+[in#0 @ 0x517000000080] type:'stts' parent:'stbl' sz: 24 154 242
+[in#0 @ 0x517000000080] track[0].stts.entries = 1
+[in#0 @ 0x517000000080] sample_count=1, sample_duration=1
+[in#0 @ 0x517000000080] type:'stsc' parent:'stbl' sz: 28 178 242
+[in#0 @ 0x517000000080] track[0].stsc.entries = 1
+[in#0 @ 0x517000000080] type:'stsz' parent:'stbl' sz: 24 206 242
+[in#0 @ 0x517000000080] sample_size = 0 sample_count = 1
+[in#0 @ 0x517000000080] type:'stco' parent:'stbl' sz: 20 230 242
+[in#0 @ 0x517000000080] AVIndex stream 0, sample 0, offset 28, dts 0, size 24, distance 0, keyframe 1
+[in#0 @ 0x517000000080] on_parse_exit_offset=679
+[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x517000000080] Before avformat_find_stream_info() pos: 679 bytes read:679 seeks:0 nb_streams:1
+[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x517000000080] stream 0, sample 0, dts 0
+[av1 @ 0x519000000580] No sequence header available
+[av1 @ 0x519000000580] Total OBUs on this packet: 1.
+[av1 @ 0x519000000580] OBU idx:0, type:5, content available:1.
+[av1 @ 0x519000000580] No sequence header available
+[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x517000000080] stream 0: start_time: 0 duration: 0.0000111111
+[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x517000000080] format: start_time: 0 duration: 0.000011 (estimate from stream) bitrate=493818 kb/s
+[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x517000000080] Could not find codec parameters for stream 0 (Video: av1, 1 reference frame (av01 / 0x31307661), none, 16x16, 0/1, 17280 kb/s): unspecified pixel format
+Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x517000000080] After avformat_find_stream_info() pos: 64 bytes read:679 seeks:0 frames:1
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'reports/crashes/01_dovi_av1_bsf_heap_oob_read/proof/cli_mp4_poc/av1_dovi_cli_poc.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2mp41av01
+  Duration: 00:00:00.00, start: 0.000000, bitrate: 493818 kb/s
+  Stream #0:0[0x1](eng), 1, 1/90000: Video: av1, 1 reference frame (av01 / 0x31307661), none, 16x16, 0/1, 17280 kb/s, 90k fps, 90k tbr, 90k tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+    Side data:
+      DOVI configuration record: version: 1.0, profile: 10, level: 9, rpu flag: 1, el flag: 0, bl flag: 1, compatibility id: 1, compression: 3
+Successfully opened the file.
+Parsing a group of options: output url -.
+Applying option map (set input stream mapping) with argument 0:v:0.
+Parsing stream specifier: v:0
+Parsed media type: video; remainder: :0
+Parsed index: 0; remainder: 
+Applying option c (select encoder/decoder ('copy' to copy stream without reencoding)) with argument copy.
+Parsing stream specifier: 
+Applying option bsf:v (A comma-separated list of bitstream filters) with argument dovi_rpu.
+Parsing stream specifier: v
+Parsed media type: video; remainder: 
+Applying option f (force container format (auto-detected otherwise)) with argument null.
+Successfully parsed a group of options.
+Opening an output file: -.
+[out#0/null @ 0x511000000a40] Adding streams from explicit maps...
+[vost#0:0/copy @ 0x517000000780] Created video stream from input stream 0:0
+Successfully opened the file.
+Stream mapping:
+  Stream #0:0 -> #0:0 (copy)
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2mp41av01
+    encoder         : Lavf62.13.102
+  Stream #0:0(eng), 0, 1/90000: Video: av1, 1 reference frame (av01 / 0x31307661), none, 16x16, 0/1, q=2-31, 17280 kb/s, 90k fps, 90k tbr, 90k tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+    Side data:
+      DOVI configuration record: version: 1.0, profile: 10, level: 9, rpu flag: 1, el flag: 0, bl flag: 1, compatibility id: 1, compression: 1
+[out#0/null @ 0x511000000a40] Starting thread...
+[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x513000000200] Starting thread...
+Press [q] to stop, [?] for help
+[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x513000000200] EOF while reading input
+[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x513000000200] Terminating thread with return code 0 (success)
+=================================================================
+==12==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x509000004a93 at pc 0x5f7a5d3b6bca bp 0x70a800bfe8a0 sp 0x70a800bfe898
+READ of size 4 at 0x509000004a93 thread T1 (mux0:null)
+frame=    0 fps=0.0 q=-1.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.50    
+    #0 0x5f7a5d3b6bc9 in get_bits ffmpeg/libavcodec/get_bits.h:342:5
+    #1 0x5f7a5d3b4a22 in ff_dovi_rpu_parse ffmpeg/libavcodec/dovi_rpudec.c:401:27
+    #2 0x5f7a5d1efc17 in update_rpu ffmpeg/libavcodec/bsf/dovi_rpu.c:53:11
+    #3 0x5f7a5d1f0166 in dovi_rpu_update_fragment_av1 ffmpeg/libavcodec/bsf/dovi_rpu.c:156:15
+    #4 0x5f7a5d253610 in ff_cbs_bsf_generic_filter ffmpeg/libavcodec/cbs_bsf.c:91:11
+    #5 0x5f7a5c8221c6 in mux_packet_filter ffmpeg/fftools/ffmpeg_mux.c:333:19
+    #6 0x5f7a5c8221c6 in muxer_thread ffmpeg/fftools/ffmpeg_mux.c:438:15
+    #7 0x5f7a5c849c64 in task_wrapper ffmpeg/fftools/ffmpeg_sched.c:2694:11
+    #8 0x5f7a5c7b08bc in asan_thread_start(void*) asan_interceptors.cpp.o
+    #9 0x70a80369caa3 in start_thread nptl/pthread_create.c:447:8
+    #10 0x70a803729c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+0x509000004a93 is located 0 bytes after 19-byte region [0x509000004a80,0x509000004a93)
+allocated by thread T1 (mux0:null) here:
+    #0 0x5f7a5c7b38bb in posix_memalign (ffmpeg/ffmpeg+0x6d08bb) (BuildId: 417e8d32e7e985781653d7e116c06554aeb55233)
+    #1 0x5f7a5e3e6bbe in av_malloc ffmpeg/libavutil/mem.c:107:9
+    #2 0x5f7a5e3b9398 in av_buffer_alloc ffmpeg/libavutil/buffer.c:82:12
+    #3 0x5f7a5d22b103 in cbs_av1_read_metadata_itut_t35 ffmpeg/libavcodec/cbs_av1_syntax_template.c:2011:28
+    #4 0x5f7a5d22b103 in cbs_av1_read_metadata_obu ffmpeg/libavcodec/cbs_av1_syntax_template.c:2105:9
+    #5 0x5f7a5d22b103 in cbs_av1_read_unit ffmpeg/libavcodec/cbs_av1.c:985:19
+    #6 0x5f7a5d21cb67 in cbs_read_fragment_content ffmpeg/libavcodec/cbs.c:227:15
+    #7 0x5f7a5d21cb67 in cbs_read_data ffmpeg/libavcodec/cbs.c:295:12
+    #8 0x5f7a5d2535a0 in ff_cbs_bsf_generic_filter ffmpeg/libavcodec/cbs_bsf.c:77:11
+    #9 0x5f7a5c8221c6 in mux_packet_filter ffmpeg/fftools/ffmpeg_mux.c:333:19
+    #10 0x5f7a5c8221c6 in muxer_thread ffmpeg/fftools/ffmpeg_mux.c:438:15
+    #11 0x5f7a5c849c64 in task_wrapper ffmpeg/fftools/ffmpeg_sched.c:2694:11
+    #12 0x5f7a5c7b08bc in asan_thread_start(void*) asan_interceptors.cpp.o
+
+Thread T1 (mux0:null) created by T0 here:
+    #0 0x5f7a5c798745 in pthread_create (ffmpeg/ffmpeg+0x6b5745) (BuildId: 417e8d32e7e985781653d7e116c06554aeb55233)
+    #1 0x5f7a5c8448af in task_start ffmpeg/fftools/ffmpeg_sched.c:415:11
+    #2 0x5f7a5c84975a in mux_task_start ffmpeg/fftools/ffmpeg_sched.c:1139:11
+    #3 0x5f7a5c842f78 in mux_init ffmpeg/fftools/ffmpeg_sched.c:1227:15
+    #4 0x5f7a5c8442f9 in sch_start ffmpeg/fftools/ffmpeg_sched.c:1734:19
+    #5 0x5f7a5c8732dc in transcode ffmpeg/fftools/ffmpeg.c:896:11
+    #6 0x5f7a5c8732dc in main ffmpeg/fftools/ffmpeg.c:1031:11
+    #7 0x70a80362a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x70a80362a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x5f7a5c717f84 in _start (ffmpeg/ffmpeg+0x634f84) (BuildId: 417e8d32e7e985781653d7e116c06554aeb55233)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ffmpeg/libavcodec/get_bits.h:342:5 in get_bits
+Shadow bytes around the buggy address:
+  0x509000004800: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 fa fa
+  0x509000004880: fa fa fa fa fa fa fa fa 00 00 00 fa fa fa fa fa
+  0x509000004900: fa fa fa fa fa fa fa fa 00 00 00 fa fa fa fa fa
+  0x509000004980: fa fa fa fa fa fa fa fa 00 00 00 fa fa fa fa fa
+  0x509000004a00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x509000004a80: 00 00[03]fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x509000004b00: 00 00 00 00 00 00 fa fa fa fa fa fa fa fa fa fa
+  0x509000004b80: 00 00 00 fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x509000004c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x509000004c80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x509000004d00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==12==ABORTING
+
+****** Bug 2: Dolby Vision AV1 dovi_rpu BSF, no-RPU invalid pointer read ******
+===== 02 DOVI AV1 BSF no-metadata invalid payload =====
+
+[av1 @ 0x519000000580] No sequence header available
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==17==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000001 (pc 0x55eb712fa970 bp 0x79f38a1fea10 sp 0x79f38a1fe820 T1)
+==17==The signal is caused by a READ memory access.
+==17==Hint: address points to the zero page.
+    #0 0x55eb712fa970 in cbs_av1_write_metadata_itut_t35 ffmpeg/libavcodec/cbs_av1_syntax_template.c:2018:9
+    #1 0x55eb712fa970 in cbs_av1_write_metadata_obu ffmpeg/libavcodec/cbs_av1_syntax_template.c:2105:9
+    #2 0x55eb712fa970 in cbs_av1_write_obu ffmpeg/libavcodec/cbs_av1.c:1145:19
+    #3 0x55eb712e63e0 in cbs_write_unit_data ffmpeg/libavcodec/cbs.c:392:11
+    #4 0x55eb712e63e0 in ff_cbs_write_fragment_data ffmpeg/libavcodec/cbs.c:438:15
+    #5 0x55eb712e6bb0 in ff_cbs_write_packet ffmpeg/libavcodec/cbs.c:496:11
+    #6 0x55eb7131c641 in ff_cbs_bsf_generic_filter ffmpeg/libavcodec/cbs_bsf.c:95:11
+    #7 0x55eb708eb1c6 in mux_packet_filter ffmpeg/fftools/ffmpeg_mux.c:333:19
+    #8 0x55eb708eb1c6 in muxer_thread ffmpeg/fftools/ffmpeg_mux.c:438:15
+    #9 0x55eb70912c64 in task_wrapper ffmpeg/fftools/ffmpeg_sched.c:2694:11
+    #10 0x55eb708798bc in asan_thread_start(void*) asan_interceptors.cpp.o
+    #11 0x79f38cc9caa3 in start_thread nptl/pthread_create.c:447:8
+    #12 0x79f38cd29c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV ffmpeg/libavcodec/cbs_av1_syntax_template.c:2018:9 in cbs_av1_write_metadata_itut_t35
+Thread T1 (mux0:null) created by T0 here:
+    #0 0x55eb70861745 in pthread_create (ffmpeg/ffmpeg+0x6b5745) (BuildId: 417e8d32e7e985781653d7e116c06554aeb55233)
+    #1 0x55eb7090d8af in task_start ffmpeg/fftools/ffmpeg_sched.c:415:11
+    #2 0x55eb7091275a in mux_task_start ffmpeg/fftools/ffmpeg_sched.c:1139:11
+    #3 0x55eb7090bf78 in mux_init ffmpeg/fftools/ffmpeg_sched.c:1227:15
+    #4 0x55eb7090d2f9 in sch_start ffmpeg/fftools/ffmpeg_sched.c:1734:19
+    #5 0x55eb7093c2dc in transcode ffmpeg/fftools/ffmpeg.c:896:11
+    #6 0x55eb7093c2dc in main ffmpeg/fftools/ffmpeg.c:1031:11
+    #7 0x79f38cc2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x79f38cc2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x55eb707e0f84 in _start (ffmpeg/ffmpeg+0x634f84) (BuildId: 417e8d32e7e985781653d7e116c06554aeb55233)
+
+==17==ABORTING
+
+****** Bug 3: Dolby Vision type-2 RPU, huge num_x_partitions, global OOB read ******
+===== 03 DOVI Type-2 huge num_x_partitions generator OOB =====
+
+[av1 @ 0x519000000580] No sequence header available
+=================================================================
+==21==ERROR: AddressSanitizer: global-buffer-overflow on address 0x62d6a06f8d7e at pc 0x62d69dee8596 bp 0x7711e6dfe6e0 sp 0x7711e6dfe6d8
+READ of size 1 at 0x62d6a06f8d7e thread T1 (mux0:null)
+    #0 0x62d69dee8595 in set_ue_golomb ffmpeg/libavcodec/put_golomb.h:47:22
+    #1 0x62d69ded7394 in ff_dovi_rpu_generate ffmpeg/libavcodec/dovi_rpuenc.c:757:9
+    #2 0x62d69dad6644 in update_rpu ffmpeg/libavcodec/bsf/dovi_rpu.c:71:11
+    #3 0x62d69dad6bcd in dovi_rpu_update_fragment_av1 ffmpeg/libavcodec/bsf/dovi_rpu.c:156:15
+    #4 0x62d69dbb5643 in ff_cbs_bsf_generic_filter ffmpeg/libavcodec/cbs_bsf.c:91:11
+    #5 0x62d69c79c822 in mux_packet_filter ffmpeg/fftools/ffmpeg_mux.c:333:19
+    #6 0x62d69c79c822 in muxer_thread ffmpeg/fftools/ffmpeg_mux.c:438:15
+    #7 0x62d69c7efc96 in task_wrapper ffmpeg/fftools/ffmpeg_sched.c:2694:11
+    #8 0x62d69c702e1e in asan_thread_start(void*) asan_interceptors.cpp.o
+    #9 0x7711e989caa3 in start_thread nptl/pthread_create.c:447:8
+    #10 0x7711e9929c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+0x62d6a06f8d7e is located 2 bytes before global variable 'ff_ue_golomb_len' defined in 'ffmpeg/libavcodec/golomb.c:89' (0x62d6a06f8d80) of size 256
+0x62d6a06f8d7e is located 126 bytes after global variable 'ff_se_golomb_vlc_code' defined in 'ffmpeg/libavcodec/golomb.c:69' (0x62d6a06f8b00) of size 512
+SUMMARY: AddressSanitizer: global-buffer-overflow ffmpeg/libavcodec/put_golomb.h:47:22 in set_ue_golomb
+Shadow bytes around the buggy address:
+  0x62d6a06f8a80: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
+  0x62d6a06f8b00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x62d6a06f8b80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x62d6a06f8c00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x62d6a06f8c80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x62d6a06f8d00: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9[f9]
+  0x62d6a06f8d80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x62d6a06f8e00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x62d6a06f8e80: f9 f9 f9 f9 f9 f9 f9 f9 00 00 00 00 00 00 00 00
+  0x62d6a06f8f00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x62d6a06f8f80: 00 00 00 00 00 00 00 00 f9 f9 f9 f9 f9 f9 f9 f9
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+Thread T1 (mux0:null) created by T0 here:
+    #0 0x62d69c6eaac1 in pthread_create (ffmpeg/ffmpeg+0x7d9ac1) (BuildId: 01fe71041144e032cd4b5e0615f21d7859318758)
+    #1 0x62d69c7e5337 in task_start ffmpeg/fftools/ffmpeg_sched.c:415:11
+    #2 0x62d69c7ef247 in mux_task_start ffmpeg/fftools/ffmpeg_sched.c:1139:11
+    #3 0x62d69c7e1591 in mux_init ffmpeg/fftools/ffmpeg_sched.c:1227:15
+    #4 0x62d69c7e35eb in sch_start ffmpeg/fftools/ffmpeg_sched.c:1734:19
+    #5 0x62d69c84286e in transcode ffmpeg/fftools/ffmpeg.c:896:11
+    #6 0x62d69c84286e in main ffmpeg/fftools/ffmpeg.c:1031:11
+    #7 0x7711e982a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7711e982a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x62d69c666ca4 in _start (ffmpeg/ffmpeg+0x755ca4) (BuildId: 01fe71041144e032cd4b5e0615f21d7859318758)
+
+==21==ABORTING
+
+****** Bug 3 (variant): Dolby Vision type-2 RPU, polynomial coefficient, global OOB read ******
+===== 03b DOVI Type-2 poly coefficient generator OOB =====
+
+[av1 @ 0x519000000580] No sequence header available
+=================================================================
+==25==ERROR: AddressSanitizer: global-buffer-overflow on address 0x5ea3925bcd7d at pc 0x5ea38fdac596 bp 0x7189fb9fe690 sp 0x7189fb9fe688
+READ of size 1 at 0x5ea3925bcd7d thread T1 (mux0:null)
+    #0 0x5ea38fdac595 in set_ue_golomb ffmpeg/libavcodec/put_golomb.h:47:22
+    #1 0x5ea38fdac733 in set_se_golomb ffmpeg/libavcodec/put_golomb.h:91:5
+    #2 0x5ea38fdac733 in put_se_coef ffmpeg/libavcodec/dovi_rpuenc.c:359:9
+    #3 0x5ea38fd9c36c in ff_dovi_rpu_generate ffmpeg/libavcodec/dovi_rpuenc.c:770:25
+    #4 0x5ea38f99a644 in update_rpu ffmpeg/libavcodec/bsf/dovi_rpu.c:71:11
+    #5 0x5ea38f99abcd in dovi_rpu_update_fragment_av1 ffmpeg/libavcodec/bsf/dovi_rpu.c:156:15
+    #6 0x5ea38fa79643 in ff_cbs_bsf_generic_filter ffmpeg/libavcodec/cbs_bsf.c:91:11
+    #7 0x5ea38e660822 in mux_packet_filter ffmpeg/fftools/ffmpeg_mux.c:333:19
+    #8 0x5ea38e660822 in muxer_thread ffmpeg/fftools/ffmpeg_mux.c:438:15
+    #9 0x5ea38e6b3c96 in task_wrapper ffmpeg/fftools/ffmpeg_sched.c:2694:11
+    #10 0x5ea38e5c6e1e in asan_thread_start(void*) asan_interceptors.cpp.o
+    #11 0x7189fe49caa3 in start_thread nptl/pthread_create.c:447:8
+    #12 0x7189fe529c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+0x5ea3925bcd7d is located 3 bytes before global variable 'ff_ue_golomb_len' defined in 'ffmpeg/libavcodec/golomb.c:89' (0x5ea3925bcd80) of size 256
+0x5ea3925bcd7d is located 125 bytes after global variable 'ff_se_golomb_vlc_code' defined in 'ffmpeg/libavcodec/golomb.c:69' (0x5ea3925bcb00) of size 512
+SUMMARY: AddressSanitizer: global-buffer-overflow ffmpeg/libavcodec/put_golomb.h:47:22 in set_ue_golomb
+Shadow bytes around the buggy address:
+  0x5ea3925bca80: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
+  0x5ea3925bcb00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x5ea3925bcb80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x5ea3925bcc00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x5ea3925bcc80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x5ea3925bcd00: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9[f9]
+  0x5ea3925bcd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x5ea3925bce00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x5ea3925bce80: f9 f9 f9 f9 f9 f9 f9 f9 00 00 00 00 00 00 00 00
+  0x5ea3925bcf00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x5ea3925bcf80: 00 00 00 00 00 00 00 00 f9 f9 f9 f9 f9 f9 f9 f9
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+Thread T1 (mux0:null) created by T0 here:
+    #0 0x5ea38e5aeac1 in pthread_create (ffmpeg/ffmpeg+0x7d9ac1) (BuildId: 01fe71041144e032cd4b5e0615f21d7859318758)
+    #1 0x5ea38e6a9337 in task_start ffmpeg/fftools/ffmpeg_sched.c:415:11
+    #2 0x5ea38e6b3247 in mux_task_start ffmpeg/fftools/ffmpeg_sched.c:1139:11
+    #3 0x5ea38e6a5591 in mux_init ffmpeg/fftools/ffmpeg_sched.c:1227:15
+    #4 0x5ea38e6a75eb in sch_start ffmpeg/fftools/ffmpeg_sched.c:1734:19
+    #5 0x5ea38e70686e in transcode ffmpeg/fftools/ffmpeg.c:896:11
+    #6 0x5ea38e70686e in main ffmpeg/fftools/ffmpeg.c:1031:11
+    #7 0x7189fe42a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7189fe42a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x5ea38e52aca4 in _start (ffmpeg/ffmpeg+0x755ca4) (BuildId: 01fe71041144e032cd4b5e0615f21d7859318758)
+
+==25==ABORTING
+
+****** Bug 4: Dolby Vision RPU generator, vdr_rpu_id heap OOB write ******
+===== 04 DOVI vdr_rpu_id generator heap OOB write =====
+
+=================================================================
+==6==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x522000001558 at pc 0x61371c652238 bp 0x7ffe7306ad10 sp 0x7ffe7306a4d0
+WRITE of size 5144 at 0x522000001558 thread T0
+    #0 0x61371c652237 in __asan_memcpy (/tmp/dovi_generate_vdrid_probe+0xe0237) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a)
+    #1 0x61371c69a883 in ff_dovi_rpu_generate ffmpeg/libavcodec/dovi_rpuenc.c:800:9
+    #2 0x61371c693066 in main harness/dovi_generate_vdrid_probe.c:82:15
+    #3 0x71da30e2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #4 0x71da30e2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #5 0x61371c5b94a4 in _start (/tmp/dovi_generate_vdrid_probe+0x474a4) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a)
+
+0x522000001558 is located 0 bytes after 5208-byte region [0x522000000100,0x522000001558)
+allocated by thread T0 here:
+    #0 0x61371c654ddb in posix_memalign (/tmp/dovi_generate_vdrid_probe+0xe2ddb) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a)
+    #1 0x61371c6e3e7c in av_malloc ffmpeg/libavutil/mem.c:107:9
+    #2 0x61371c6f3852 in av_refstruct_alloc_ext_c ffmpeg/libavutil/refstruct.c:109:11
+    #3 0x61371c693f82 in av_refstruct_alloc_ext ffmpeg/./libavutil/refstruct.h:97:12
+    #4 0x61371c693f82 in av_refstruct_allocz ffmpeg/./libavutil/refstruct.h:107:12
+    #5 0x61371c693f82 in ff_dovi_rpu_generate ffmpeg/libavcodec/dovi_rpuenc.c:605:30
+    #6 0x61371c693066 in main harness/dovi_generate_vdrid_probe.c:82:15
+    #7 0x71da30e2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x71da30e2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x61371c5b94a4 in _start (/tmp/dovi_generate_vdrid_probe+0x474a4) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow (/tmp/dovi_generate_vdrid_probe+0xe0237) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a) in __asan_memcpy
+Shadow bytes around the buggy address:
+  0x522000001280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x522000001300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x522000001380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x522000001400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x522000001480: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x522000001500: 00 00 00 00 00 00 00 00 00 00 00[fa]fa fa fa fa
+  0x522000001580: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x522000001600: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x522000001680: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x522000001700: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x522000001780: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==6==ABORTING
+
+****** Bug 4 (variant): Dolby Vision RPU generator, vdr_rpu_id bad free ******
+===== 04b variant DOVI vdr_rpu_id bad free =====
+
+=================================================================
+==4==ERROR: AddressSanitizer: attempting free on address which was not malloc()-ed: 0x522000000140 in thread T0
+    #0 0x55e3460b005a in free (/tmp/dovi_generate_vdrid_probe+0xe205a) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a)
+    #1 0x55e3461453fc in av_free ffmpeg/libavutil/mem.c:243:5
+    #2 0x55e3461453fc in av_freep ffmpeg/libavutil/mem.c:253:5
+    #3 0x55e3461453fc in fast_malloc ffmpeg/libavutil/mem.c:548:5
+    #4 0x55e3460ee8cd in av_fast_padded_malloc harness/dovi_generate_vdrid_probe.c:21:5
+    #5 0x55e3460f28c7 in ff_dovi_rpu_generate ffmpeg/libavcodec/dovi_rpuenc.c:702:5
+    #6 0x55e3460ef066 in main harness/dovi_generate_vdrid_probe.c:82:15
+    #7 0x7b2d2ee2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7b2d2ee2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x55e3460154a4 in _start (/tmp/dovi_generate_vdrid_probe+0x474a4) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a)
+
+0x522000000140 is located 64 bytes inside of 5208-byte region [0x522000000100,0x522000001558)
+allocated by thread T0 here:
+    #0 0x55e3460b0ddb in posix_memalign (/tmp/dovi_generate_vdrid_probe+0xe2ddb) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a)
+    #1 0x55e34613fe7c in av_malloc ffmpeg/libavutil/mem.c:107:9
+    #2 0x55e34614f852 in av_refstruct_alloc_ext_c ffmpeg/libavutil/refstruct.c:109:11
+    #3 0x55e3460eff82 in av_refstruct_alloc_ext ffmpeg/./libavutil/refstruct.h:97:12
+    #4 0x55e3460eff82 in av_refstruct_allocz ffmpeg/./libavutil/refstruct.h:107:12
+    #5 0x55e3460eff82 in ff_dovi_rpu_generate ffmpeg/libavcodec/dovi_rpuenc.c:605:30
+    #6 0x55e3460ef066 in main harness/dovi_generate_vdrid_probe.c:82:15
+    #7 0x7b2d2ee2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7b2d2ee2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x55e3460154a4 in _start (/tmp/dovi_generate_vdrid_probe+0x474a4) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a)
+
+SUMMARY: AddressSanitizer: bad-free (/tmp/dovi_generate_vdrid_probe+0xe205a) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a) in free
+==4==ABORTING
+
+****** Bug 4 (variant): Dolby Vision RPU generator, vdr_rpu_id stack OOB read ******
+===== 04c variant DOVI vdr_rpu_id stack OOB read =====
+
+=================================================================
+==8==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x71566a400150 at pc 0x5e775885da57 bp 0x7ffd52a78f90 sp 0x7ffd52a78f88
+READ of size 8 at 0x71566a400150 thread T0
+    #0 0x5e775885da56 in ff_dovi_rpu_generate ffmpeg/libavcodec/dovi_rpuenc.c:604:10
+    #1 0x5e7758849066 in main harness/dovi_generate_vdrid_probe.c:82:15
+    #2 0x71566c22a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x71566c22a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x5e775876f4a4 in _start (/tmp/dovi_generate_vdrid_probe+0x474a4) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a)
+
+Address 0x71566a400150 is located in stack of thread T0 at offset 336 in frame
+    #0 0x5e775884892f in main harness/dovi_generate_vdrid_probe.c:38
+
+  This frame has 4 object(s):
+    [32, 40) 'metadata_size' (line 39)
+    [64, 72) 'out' (line 40)
+    [96, 100) 'out_size' (line 41)
+    [112, 336) 'ctx' (line 42) <== Memory access at offset 336 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow ffmpeg/libavcodec/dovi_rpuenc.c:604:10 in ff_dovi_rpu_generate
+Shadow bytes around the buggy address:
+  0x71566a3ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71566a3fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71566a3fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71566a400000: f1 f1 f1 f1 00 f2 f2 f2 00 f2 f2 f2 04 f2 00 00
+  0x71566a400080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x71566a400100: 00 00 00 00 00 00 00 00 00 00[f3]f3 f3 f3 f3 f3
+  0x71566a400180: f3 f3 f3 f3 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71566a400200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71566a400280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71566a400300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71566a400380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==8==ABORTING
+
+****** Bug 5: arnndn DCT stack OOB read ******
+===== 05 ARNNDN DCT stack OOB read =====
+
+=================================================================
+==29==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x746c59659b78 at pc 0x5d73e9b6c110 bp 0x746c59655a80 sp 0x746c59655a78
+READ of size 4 at 0x746c59659b78 thread T17 (af#0:0)
+    #0 0x5d73e9b6c10f in ff_scalarproduct_float_c ffmpeg/libavutil/float_scalarproduct.c:29:14
+    #1 0x5d73e8474dfb in dct ffmpeg/libavfilter/af_arnndn.c:1015:15
+    #2 0x5d73e84729c1 in compute_frame_features ffmpeg/libavfilter/af_arnndn.c:1060:5
+    #3 0x5d73e84729c1 in rnnoise_channel ffmpeg/libavfilter/af_arnndn.c:1378:15
+    #4 0x5d73e84729c1 in rnnoise_channels ffmpeg/libavfilter/af_arnndn.c:1418:9
+    #5 0x5d73e80af655 in worker_func ffmpeg/libavfilter/pthread.c:48:15
+    #6 0x5d73e9ba1c7d in run_jobs ffmpeg/libavutil/slicethread.c:65:9
+    #7 0x5d73e9ba1a4d in avpriv_slicethread_execute ffmpeg/libavutil/slicethread.c:214:19
+    #8 0x5d73e80af584 in thread_execute ffmpeg/libavfilter/pthread.c:70:5
+    #9 0x5d73e846d621 in filter_frame ffmpeg/libavfilter/af_arnndn.c:1442:5
+    #10 0x5d73e846d621 in activate ffmpeg/libavfilter/af_arnndn.c:1463:16
+    #11 0x5d73e806f591 in ff_filter_activate ffmpeg/libavfilter/avfilter.c:1456:26
+    #12 0x5d73e8081ab5 in push_frame ffmpeg/libavfilter/buffersrc.c:201:15
+    #13 0x5d73e8080f46 in av_buffersrc_add_frame_flags ffmpeg/libavfilter/buffersrc.c:273:15
+    #14 0x5d73e7fb0113 in send_frame ffmpeg/fftools/ffmpeg_filter.c:3227:11
+    #15 0x5d73e7fb0113 in filter_thread ffmpeg/fftools/ffmpeg_filter.c:3365:19
+    #16 0x5d73e7fe6c64 in task_wrapper ffmpeg/fftools/ffmpeg_sched.c:2694:11
+    #17 0x5d73e7f4d8bc in asan_thread_start(void*) asan_interceptors.cpp.o
+    #18 0x746c6e69caa3 in start_thread nptl/pthread_create.c:447:8
+    #19 0x746c6e729c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Address 0x746c59659b78 is located in stack of thread T17 (af#0:0) at offset 16056 in frame
+    #0 0x5d73e84708d0 in rnnoise_channels ffmpeg/libavfilter/af_arnndn.c:1409
+
+  This frame has 35 object(s):
+    [32, 3872) 'la_x.i.i' (line 511)
+    [4000, 4512) 'la_dense_out.i.i' (line 1334)
+    [4576, 6112) 'la_noise_input.i.i' (line 1335)
+    [6240, 7776) 'la_denoise_input.i.i' (line 1336)
+    [7904, 11744) 'la_x.i.i.i' (line 499)
+    [11872, 11960) 'la_Ly.i.i' (line 1026)
+    [12000, 15840) 'la_p.i.i' (line 1027)
+    [15968, 16056) 'la_Exp.i' (line 1367) <== Memory access at offset 16056 overflows this variable
+    [16096, 23776) 'x.i.i.i' (line 426)
+    [24032, 31712) 'y.i.i.i' (line 427)
+    [31968, 32056) 'newE.i.i' (line 1146)
+    [32096, 32184) 'r.i.i' (line 1147)
+    [32224, 32312) 'norm.i.i' (line 1148)
+    [32352, 34276) 'rf.i.i' (line 1149)
+    [34416, 36340) 'normf.i.i' (line 1150)
+    [36480, 36568) 'sum.i.i.i' (line 474)
+    [36608, 36620) 'xcorr.i490.i.i' (line 810)
+    [36640, 39716) 'yy_lookup.i.i.i' (line 814)
+    [39856, 39864) 'best_pitch.i.i.i' (line 957)
+    [39888, 43728) 'x_lp4.i.i.i' (line 960)
+    [43856, 47696) 'y_lp4.i.i.i' (line 961)
+    [47824, 51664) 'xcorr.i.i.i' (line 962)
+    [51792, 51812) 'ac.i.i.i' (line 744)
+    [51856, 51872) 'lpc.i.i.i' (line 746)
+    [51888, 55344) 'pitch_buf.i.i' (line 1028)
+    [55472, 55560) 'tmp.i.i' (line 1032)
+    [55600, 59448) 'X.i' (line 1363)
+    [59584, 67264) 'P.i' (line 1364)
+    [67520, 69440) 'x.i' (line 1365)
+    [69568, 69656) 'Ex.i' (line 1366)
+    [69696, 69784) 'Ep.i' (line 1366)
+    [69824, 69992) 'features.i' (line 1368)
+    [70064, 70152) 'g.i' (line 1369)
+    [70192, 72116) 'gf.i' (line 1370)
+    [72256, 72260) 'vad_prob.i' (line 1371)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+Thread T17 (af#0:0) created by T0 here:
+    #0 0x5d73e7f35745 in pthread_create (ffmpeg/ffmpeg+0x6b5745) (BuildId: 417e8d32e7e985781653d7e116c06554aeb55233)
+    #1 0x5d73e7fe18af in task_start ffmpeg/fftools/ffmpeg_sched.c:415:11
+    #2 0x5d73e7fe1407 in sch_start ffmpeg/fftools/ffmpeg_sched.c:1751:15
+    #3 0x5d73e80102dc in transcode ffmpeg/fftools/ffmpeg.c:896:11
+    #4 0x5d73e80102dc in main ffmpeg/fftools/ffmpeg.c:1031:11
+    #5 0x746c6e62a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x746c6e62a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x5d73e7eb4f84 in _start (ffmpeg/ffmpeg+0x634f84) (BuildId: 417e8d32e7e985781653d7e116c06554aeb55233)
+
+SUMMARY: AddressSanitizer: stack-buffer-overflow ffmpeg/libavutil/float_scalarproduct.c:29:14 in ff_scalarproduct_float_c
+Shadow bytes around the buggy address:
+  0x746c59659880: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x746c59659900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x746c59659980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x746c59659a00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x746c59659a80: 00 00 00 00 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2
+=>0x746c59659b00: f2 f2 f2 f2 00 00 00 00 00 00 00 00 00 00 00[f2]
+  0x746c59659b80: f2 f2 f2 f2 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+  0x746c59659c00: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+  0x746c59659c80: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+  0x746c59659d00: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+  0x746c59659d80: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==29==ABORTING
+
+****** Bug 6: XPSNR tiny-frame divide by zero (SIGFPE) ******
+===== 06 XPSNR tiny-frame divide by zero FPE =====
+
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==65==ERROR: AddressSanitizer: FPE on unknown address 0x648650e29f2d (pc 0x648650e29f2d bp 0x7585dccd17d0 sp 0x7585dccd14c0 T32)
+    #0 0x648650e29f2d in do_xpsnr ffmpeg/libavfilter/vf_xpsnr.c:403:41
+    #1 0x648650affbad in ff_framesync_activate ffmpeg/libavfilter/framesync.c:364:11
+    #2 0x648650ac6591 in ff_filter_activate ffmpeg/libavfilter/avfilter.c:1456:26
+    #3 0x648650ad8ab5 in push_frame ffmpeg/libavfilter/buffersrc.c:201:15
+    #4 0x648650ad7f46 in av_buffersrc_add_frame_flags ffmpeg/libavfilter/buffersrc.c:273:15
+    #5 0x648650a07113 in send_frame ffmpeg/fftools/ffmpeg_filter.c:3227:11
+    #6 0x648650a07113 in filter_thread ffmpeg/fftools/ffmpeg_filter.c:3365:19
+    #7 0x648650a3dc64 in task_wrapper ffmpeg/fftools/ffmpeg_sched.c:2694:11
+    #8 0x6486509a48bc in asan_thread_start(void*) asan_interceptors.cpp.o
+    #9 0x758603a9caa3 in start_thread nptl/pthread_create.c:447:8
+    #10 0x758603b29c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: FPE ffmpeg/libavfilter/vf_xpsnr.c:403:41 in do_xpsnr
+Thread T32 (fc0) created by T0 here:
+    #0 0x64865098c745 in pthread_create (ffmpeg/ffmpeg+0x6b5745) (BuildId: 417e8d32e7e985781653d7e116c06554aeb55233)
+    #1 0x648650a388af in task_start ffmpeg/fftools/ffmpeg_sched.c:415:11
+    #2 0x648650a38407 in sch_start ffmpeg/fftools/ffmpeg_sched.c:1751:15
+    #3 0x648650a672dc in transcode ffmpeg/fftools/ffmpeg.c:896:11
+    #4 0x648650a672dc in main ffmpeg/fftools/ffmpeg.c:1031:11
+    #5 0x758603a2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x758603a2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x64865090bf84 in _start (ffmpeg/ffmpeg+0x634f84) (BuildId: 417e8d32e7e985781653d7e116c06554aeb55233)
+
+==65==ABORTING
+
+****** Reported, NOT a vulnerability: MPEG-TS short H.264 packet read (av_write_frame) ******
+===== 06 MPEG-TS short H264 packet OOB read av_write_frame =====
+
+first write ret=0 nb_frames=1
+[mpegts @ 0x517000000080] h264 bitstream error, startcode missing, size 1=================================================================
+==11==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x733e63600113 at pc 0x64318da349ad bp 0x7ffc06ec0950 sp 0x7ffc06ec0948
+READ of size 4 at 0x733e63600113 thread T0
+    #0 0x64318da349ac in check_h26x_startcode ffmpeg/libavformat/mpegtsenc.c:1788:58
+    #1 0x64318da34ea4 in mpegts_write_packet_internal ffmpeg/libavformat/mpegtsenc.c:1913:19
+    #2 0x64318da34ea4 in mpegts_write_packet ffmpeg/libavformat/mpegtsenc.c:2272:16
+    #3 0x64318d834bc5 in write_packet ffmpeg/libavformat/mux.c:746:15
+    #4 0x64318d833e9d in write_packet_common ffmpeg/libavformat/mux.c:1114:16
+    #5 0x64318d831168 in av_write_frame ffmpeg/libavformat/mux.c:1215:11
+    #6 0x64318d822b10 in main reports/crashes/05_mpegts_short_h26x_packet_oob_read/proof/mpegts_short_h264_packet_repro.c:71:11
+    #7 0x733e6542a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x733e6542a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x64318d7491b4 in _start (reports/validation/fresh_2026-07-07/05_mpegts/mpegts_short_h264_packet_repro+0x4341b4) (BuildId: 6e0d0c36ad786eefbc17e06734c0d7913cd34193)
+
+Address 0x733e63600113 is located in stack of thread T0 at offset 275 in frame
+    #0 0x64318d8225af in main reports/crashes/05_mpegts_short_h26x_packet_oob_read/proof/mpegts_short_h264_packet_repro.c:20
+
+  This frame has 5 object(s):
+    [32, 40) 'oc' (line 21)
+    [64, 168) 'pkt' (line 23)
+    [208, 216) 'out' (line 24)
+    [240, 246) 'good_h264' (line 61)
+    [272, 273) 'short_unpadded' (line 69) <== Memory access at offset 275 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow ffmpeg/libavformat/mpegtsenc.c:1788:58 in check_h26x_startcode
+Shadow bytes around the buggy address:
+  0x733e635ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x733e635fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x733e635fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x733e63600000: f1 f1 f1 f1 00 f2 f2 f2 00 00 00 00 00 00 00 00
+  0x733e63600080: 00 00 00 00 00 f2 f2 f2 f2 f2 00 f2 f2 f2 06 f2
+=>0x733e63600100: f2 f2[01]f3 00 00 00 00 00 00 00 00 00 00 00 00
+  0x733e63600180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x733e63600200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x733e63600280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x733e63600300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x733e63600380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==11==ABORTING
+
+****** Reported, NOT a vulnerability: MPEG-TS short H.264 packet read (av_interleaved_write_frame) ******
+===== 05 MPEG-TS short H264 packet OOB read av_interleaved_write_frame =====
+
+first write ret=0 nb_frames=1
+[mpegts @ 0x517000000080] h264 bitstream error, startcode missing, size 1=================================================================
+==14==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x75e412c00113 at pc 0x587b98b499ad bp 0x7ffe8e902fd0 sp 0x7ffe8e902fc8
+READ of size 4 at 0x75e412c00113 thread T0
+    #0 0x587b98b499ac in check_h26x_startcode ffmpeg/libavformat/mpegtsenc.c:1788:58
+    #1 0x587b98b49ea4 in mpegts_write_packet_internal ffmpeg/libavformat/mpegtsenc.c:1913:19
+    #2 0x587b98b49ea4 in mpegts_write_packet ffmpeg/libavformat/mpegtsenc.c:2272:16
+    #3 0x587b98949bc5 in write_packet ffmpeg/libavformat/mux.c:746:15
+    #4 0x587b989467b2 in interleaved_write_packet ffmpeg/libavformat/mux.c:1087:15
+    #5 0x587b98948e90 in write_packet_common ffmpeg/libavformat/mux.c:1112:16
+    #6 0x587b9894670a in av_interleaved_write_frame ffmpeg/libavformat/mux.c:1228:15
+    #7 0x587b98937b10 in main reports/crashes/05_mpegts_short_h26x_packet_oob_read/proof/mpegts_short_h264_packet_interleaved_repro.c:71:11
+    #8 0x75e41482a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #9 0x75e41482a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #10 0x587b9885e1b4 in _start (reports/validation/fresh_2026-07-07/05_mpegts/mpegts_short_h264_packet_interleaved_repro+0x4341b4) (BuildId: f7792e74f5f09604db1144f748d7a48b2a8edfa5)
+
+Address 0x75e412c00113 is located in stack of thread T0 at offset 275 in frame
+    #0 0x587b989375af in main reports/crashes/05_mpegts_short_h26x_packet_oob_read/proof/mpegts_short_h264_packet_interleaved_repro.c:20
+
+  This frame has 5 object(s):
+    [32, 40) 'oc' (line 21)
+    [64, 168) 'pkt' (line 23)
+    [208, 216) 'out' (line 24)
+    [240, 246) 'good_h264' (line 61)
+    [272, 273) 'short_unpadded' (line 69) <== Memory access at offset 275 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow ffmpeg/libavformat/mpegtsenc.c:1788:58 in check_h26x_startcode
+Shadow bytes around the buggy address:
+  0x75e412bffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x75e412bfff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x75e412bfff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x75e412c00000: f1 f1 f1 f1 00 f2 f2 f2 00 00 00 00 00 00 00 00
+  0x75e412c00080: 00 00 00 00 00 f2 f2 f2 f2 f2 00 f2 f2 f2 06 f2
+=>0x75e412c00100: f2 f2[01]f3 00 00 00 00 00 00 00 00 00 00 00 00
+  0x75e412c00180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x75e412c00200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x75e412c00280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x75e412c00300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x75e412c00380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==14==ABORTING

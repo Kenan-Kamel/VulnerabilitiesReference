@@ -1,0 +1,111 @@
+****** Bug 5: arnndn DCT stack OOB read ******
+===== 05 ARNNDN DCT stack OOB read =====
+
+=================================================================
+==29==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x746c59659b78 at pc 0x5d73e9b6c110 bp 0x746c59655a80 sp 0x746c59655a78
+READ of size 4 at 0x746c59659b78 thread T17 (af#0:0)
+    #0 0x5d73e9b6c10f in ff_scalarproduct_float_c ffmpeg/libavutil/float_scalarproduct.c:29:14
+    #1 0x5d73e8474dfb in dct ffmpeg/libavfilter/af_arnndn.c:1015:15
+    #2 0x5d73e84729c1 in compute_frame_features ffmpeg/libavfilter/af_arnndn.c:1060:5
+    #3 0x5d73e84729c1 in rnnoise_channel ffmpeg/libavfilter/af_arnndn.c:1378:15
+    #4 0x5d73e84729c1 in rnnoise_channels ffmpeg/libavfilter/af_arnndn.c:1418:9
+    #5 0x5d73e80af655 in worker_func ffmpeg/libavfilter/pthread.c:48:15
+    #6 0x5d73e9ba1c7d in run_jobs ffmpeg/libavutil/slicethread.c:65:9
+    #7 0x5d73e9ba1a4d in avpriv_slicethread_execute ffmpeg/libavutil/slicethread.c:214:19
+    #8 0x5d73e80af584 in thread_execute ffmpeg/libavfilter/pthread.c:70:5
+    #9 0x5d73e846d621 in filter_frame ffmpeg/libavfilter/af_arnndn.c:1442:5
+    #10 0x5d73e846d621 in activate ffmpeg/libavfilter/af_arnndn.c:1463:16
+    #11 0x5d73e806f591 in ff_filter_activate ffmpeg/libavfilter/avfilter.c:1456:26
+    #12 0x5d73e8081ab5 in push_frame ffmpeg/libavfilter/buffersrc.c:201:15
+    #13 0x5d73e8080f46 in av_buffersrc_add_frame_flags ffmpeg/libavfilter/buffersrc.c:273:15
+    #14 0x5d73e7fb0113 in send_frame ffmpeg/fftools/ffmpeg_filter.c:3227:11
+    #15 0x5d73e7fb0113 in filter_thread ffmpeg/fftools/ffmpeg_filter.c:3365:19
+    #16 0x5d73e7fe6c64 in task_wrapper ffmpeg/fftools/ffmpeg_sched.c:2694:11
+    #17 0x5d73e7f4d8bc in asan_thread_start(void*) asan_interceptors.cpp.o
+    #18 0x746c6e69caa3 in start_thread nptl/pthread_create.c:447:8
+    #19 0x746c6e729c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Address 0x746c59659b78 is located in stack of thread T17 (af#0:0) at offset 16056 in frame
+    #0 0x5d73e84708d0 in rnnoise_channels ffmpeg/libavfilter/af_arnndn.c:1409
+
+  This frame has 35 object(s):
+    [32, 3872) 'la_x.i.i' (line 511)
+    [4000, 4512) 'la_dense_out.i.i' (line 1334)
+    [4576, 6112) 'la_noise_input.i.i' (line 1335)
+    [6240, 7776) 'la_denoise_input.i.i' (line 1336)
+    [7904, 11744) 'la_x.i.i.i' (line 499)
+    [11872, 11960) 'la_Ly.i.i' (line 1026)
+    [12000, 15840) 'la_p.i.i' (line 1027)
+    [15968, 16056) 'la_Exp.i' (line 1367) <== Memory access at offset 16056 overflows this variable
+    [16096, 23776) 'x.i.i.i' (line 426)
+    [24032, 31712) 'y.i.i.i' (line 427)
+    [31968, 32056) 'newE.i.i' (line 1146)
+    [32096, 32184) 'r.i.i' (line 1147)
+    [32224, 32312) 'norm.i.i' (line 1148)
+    [32352, 34276) 'rf.i.i' (line 1149)
+    [34416, 36340) 'normf.i.i' (line 1150)
+    [36480, 36568) 'sum.i.i.i' (line 474)
+    [36608, 36620) 'xcorr.i490.i.i' (line 810)
+    [36640, 39716) 'yy_lookup.i.i.i' (line 814)
+    [39856, 39864) 'best_pitch.i.i.i' (line 957)
+    [39888, 43728) 'x_lp4.i.i.i' (line 960)
+    [43856, 47696) 'y_lp4.i.i.i' (line 961)
+    [47824, 51664) 'xcorr.i.i.i' (line 962)
+    [51792, 51812) 'ac.i.i.i' (line 744)
+    [51856, 51872) 'lpc.i.i.i' (line 746)
+    [51888, 55344) 'pitch_buf.i.i' (line 1028)
+    [55472, 55560) 'tmp.i.i' (line 1032)
+    [55600, 59448) 'X.i' (line 1363)
+    [59584, 67264) 'P.i' (line 1364)
+    [67520, 69440) 'x.i' (line 1365)
+    [69568, 69656) 'Ex.i' (line 1366)
+    [69696, 69784) 'Ep.i' (line 1366)
+    [69824, 69992) 'features.i' (line 1368)
+    [70064, 70152) 'g.i' (line 1369)
+    [70192, 72116) 'gf.i' (line 1370)
+    [72256, 72260) 'vad_prob.i' (line 1371)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+Thread T17 (af#0:0) created by T0 here:
+    #0 0x5d73e7f35745 in pthread_create (ffmpeg/ffmpeg+0x6b5745) (BuildId: 417e8d32e7e985781653d7e116c06554aeb55233)
+    #1 0x5d73e7fe18af in task_start ffmpeg/fftools/ffmpeg_sched.c:415:11
+    #2 0x5d73e7fe1407 in sch_start ffmpeg/fftools/ffmpeg_sched.c:1751:15
+    #3 0x5d73e80102dc in transcode ffmpeg/fftools/ffmpeg.c:896:11
+    #4 0x5d73e80102dc in main ffmpeg/fftools/ffmpeg.c:1031:11
+    #5 0x746c6e62a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x746c6e62a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x5d73e7eb4f84 in _start (ffmpeg/ffmpeg+0x634f84) (BuildId: 417e8d32e7e985781653d7e116c06554aeb55233)
+
+SUMMARY: AddressSanitizer: stack-buffer-overflow ffmpeg/libavutil/float_scalarproduct.c:29:14 in ff_scalarproduct_float_c
+Shadow bytes around the buggy address:
+  0x746c59659880: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x746c59659900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x746c59659980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x746c59659a00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x746c59659a80: 00 00 00 00 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2
+=>0x746c59659b00: f2 f2 f2 f2 00 00 00 00 00 00 00 00 00 00 00[f2]
+  0x746c59659b80: f2 f2 f2 f2 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+  0x746c59659c00: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+  0x746c59659c80: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+  0x746c59659d00: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+  0x746c59659d80: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==29==ABORTING

@@ -1,0 +1,66 @@
+****** Bug 3: Dolby Vision type-2 RPU, huge num_x_partitions, global OOB read ******
+===== 03 DOVI Type-2 huge num_x_partitions generator OOB =====
+
+[av1 @ 0x519000000580] No sequence header available
+=================================================================
+==21==ERROR: AddressSanitizer: global-buffer-overflow on address 0x62d6a06f8d7e at pc 0x62d69dee8596 bp 0x7711e6dfe6e0 sp 0x7711e6dfe6d8
+READ of size 1 at 0x62d6a06f8d7e thread T1 (mux0:null)
+    #0 0x62d69dee8595 in set_ue_golomb ffmpeg/libavcodec/put_golomb.h:47:22
+    #1 0x62d69ded7394 in ff_dovi_rpu_generate ffmpeg/libavcodec/dovi_rpuenc.c:757:9
+    #2 0x62d69dad6644 in update_rpu ffmpeg/libavcodec/bsf/dovi_rpu.c:71:11
+    #3 0x62d69dad6bcd in dovi_rpu_update_fragment_av1 ffmpeg/libavcodec/bsf/dovi_rpu.c:156:15
+    #4 0x62d69dbb5643 in ff_cbs_bsf_generic_filter ffmpeg/libavcodec/cbs_bsf.c:91:11
+    #5 0x62d69c79c822 in mux_packet_filter ffmpeg/fftools/ffmpeg_mux.c:333:19
+    #6 0x62d69c79c822 in muxer_thread ffmpeg/fftools/ffmpeg_mux.c:438:15
+    #7 0x62d69c7efc96 in task_wrapper ffmpeg/fftools/ffmpeg_sched.c:2694:11
+    #8 0x62d69c702e1e in asan_thread_start(void*) asan_interceptors.cpp.o
+    #9 0x7711e989caa3 in start_thread nptl/pthread_create.c:447:8
+    #10 0x7711e9929c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+0x62d6a06f8d7e is located 2 bytes before global variable 'ff_ue_golomb_len' defined in 'ffmpeg/libavcodec/golomb.c:89' (0x62d6a06f8d80) of size 256
+0x62d6a06f8d7e is located 126 bytes after global variable 'ff_se_golomb_vlc_code' defined in 'ffmpeg/libavcodec/golomb.c:69' (0x62d6a06f8b00) of size 512
+SUMMARY: AddressSanitizer: global-buffer-overflow ffmpeg/libavcodec/put_golomb.h:47:22 in set_ue_golomb
+Shadow bytes around the buggy address:
+  0x62d6a06f8a80: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
+  0x62d6a06f8b00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x62d6a06f8b80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x62d6a06f8c00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x62d6a06f8c80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x62d6a06f8d00: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9[f9]
+  0x62d6a06f8d80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x62d6a06f8e00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x62d6a06f8e80: f9 f9 f9 f9 f9 f9 f9 f9 00 00 00 00 00 00 00 00
+  0x62d6a06f8f00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x62d6a06f8f80: 00 00 00 00 00 00 00 00 f9 f9 f9 f9 f9 f9 f9 f9
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+Thread T1 (mux0:null) created by T0 here:
+    #0 0x62d69c6eaac1 in pthread_create (ffmpeg/ffmpeg+0x7d9ac1) (BuildId: 01fe71041144e032cd4b5e0615f21d7859318758)
+    #1 0x62d69c7e5337 in task_start ffmpeg/fftools/ffmpeg_sched.c:415:11
+    #2 0x62d69c7ef247 in mux_task_start ffmpeg/fftools/ffmpeg_sched.c:1139:11
+    #3 0x62d69c7e1591 in mux_init ffmpeg/fftools/ffmpeg_sched.c:1227:15
+    #4 0x62d69c7e35eb in sch_start ffmpeg/fftools/ffmpeg_sched.c:1734:19
+    #5 0x62d69c84286e in transcode ffmpeg/fftools/ffmpeg.c:896:11
+    #6 0x62d69c84286e in main ffmpeg/fftools/ffmpeg.c:1031:11
+    #7 0x7711e982a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7711e982a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x62d69c666ca4 in _start (ffmpeg/ffmpeg+0x755ca4) (BuildId: 01fe71041144e032cd4b5e0615f21d7859318758)
+
+==21==ABORTING

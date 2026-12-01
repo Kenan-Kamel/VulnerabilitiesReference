@@ -1,0 +1,31 @@
+****** Bug 4 (variant): Dolby Vision RPU generator, vdr_rpu_id bad free ******
+===== 04b variant DOVI vdr_rpu_id bad free =====
+
+=================================================================
+==4==ERROR: AddressSanitizer: attempting free on address which was not malloc()-ed: 0x522000000140 in thread T0
+    #0 0x55e3460b005a in free (/tmp/dovi_generate_vdrid_probe+0xe205a) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a)
+    #1 0x55e3461453fc in av_free ffmpeg/libavutil/mem.c:243:5
+    #2 0x55e3461453fc in av_freep ffmpeg/libavutil/mem.c:253:5
+    #3 0x55e3461453fc in fast_malloc ffmpeg/libavutil/mem.c:548:5
+    #4 0x55e3460ee8cd in av_fast_padded_malloc harness/dovi_generate_vdrid_probe.c:21:5
+    #5 0x55e3460f28c7 in ff_dovi_rpu_generate ffmpeg/libavcodec/dovi_rpuenc.c:702:5
+    #6 0x55e3460ef066 in main harness/dovi_generate_vdrid_probe.c:82:15
+    #7 0x7b2d2ee2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7b2d2ee2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x55e3460154a4 in _start (/tmp/dovi_generate_vdrid_probe+0x474a4) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a)
+
+0x522000000140 is located 64 bytes inside of 5208-byte region [0x522000000100,0x522000001558)
+allocated by thread T0 here:
+    #0 0x55e3460b0ddb in posix_memalign (/tmp/dovi_generate_vdrid_probe+0xe2ddb) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a)
+    #1 0x55e34613fe7c in av_malloc ffmpeg/libavutil/mem.c:107:9
+    #2 0x55e34614f852 in av_refstruct_alloc_ext_c ffmpeg/libavutil/refstruct.c:109:11
+    #3 0x55e3460eff82 in av_refstruct_alloc_ext ffmpeg/./libavutil/refstruct.h:97:12
+    #4 0x55e3460eff82 in av_refstruct_allocz ffmpeg/./libavutil/refstruct.h:107:12
+    #5 0x55e3460eff82 in ff_dovi_rpu_generate ffmpeg/libavcodec/dovi_rpuenc.c:605:30
+    #6 0x55e3460ef066 in main harness/dovi_generate_vdrid_probe.c:82:15
+    #7 0x7b2d2ee2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7b2d2ee2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x55e3460154a4 in _start (/tmp/dovi_generate_vdrid_probe+0x474a4) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a)
+
+SUMMARY: AddressSanitizer: bad-free (/tmp/dovi_generate_vdrid_probe+0xe205a) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a) in free
+==4==ABORTING

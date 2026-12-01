@@ -1,0 +1,68 @@
+****** Bug 3 (variant): Dolby Vision type-2 RPU, polynomial coefficient, global OOB read ******
+===== 03b DOVI Type-2 poly coefficient generator OOB =====
+
+[av1 @ 0x519000000580] No sequence header available
+=================================================================
+==25==ERROR: AddressSanitizer: global-buffer-overflow on address 0x5ea3925bcd7d at pc 0x5ea38fdac596 bp 0x7189fb9fe690 sp 0x7189fb9fe688
+READ of size 1 at 0x5ea3925bcd7d thread T1 (mux0:null)
+    #0 0x5ea38fdac595 in set_ue_golomb ffmpeg/libavcodec/put_golomb.h:47:22
+    #1 0x5ea38fdac733 in set_se_golomb ffmpeg/libavcodec/put_golomb.h:91:5
+    #2 0x5ea38fdac733 in put_se_coef ffmpeg/libavcodec/dovi_rpuenc.c:359:9
+    #3 0x5ea38fd9c36c in ff_dovi_rpu_generate ffmpeg/libavcodec/dovi_rpuenc.c:770:25
+    #4 0x5ea38f99a644 in update_rpu ffmpeg/libavcodec/bsf/dovi_rpu.c:71:11
+    #5 0x5ea38f99abcd in dovi_rpu_update_fragment_av1 ffmpeg/libavcodec/bsf/dovi_rpu.c:156:15
+    #6 0x5ea38fa79643 in ff_cbs_bsf_generic_filter ffmpeg/libavcodec/cbs_bsf.c:91:11
+    #7 0x5ea38e660822 in mux_packet_filter ffmpeg/fftools/ffmpeg_mux.c:333:19
+    #8 0x5ea38e660822 in muxer_thread ffmpeg/fftools/ffmpeg_mux.c:438:15
+    #9 0x5ea38e6b3c96 in task_wrapper ffmpeg/fftools/ffmpeg_sched.c:2694:11
+    #10 0x5ea38e5c6e1e in asan_thread_start(void*) asan_interceptors.cpp.o
+    #11 0x7189fe49caa3 in start_thread nptl/pthread_create.c:447:8
+    #12 0x7189fe529c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+0x5ea3925bcd7d is located 3 bytes before global variable 'ff_ue_golomb_len' defined in 'ffmpeg/libavcodec/golomb.c:89' (0x5ea3925bcd80) of size 256
+0x5ea3925bcd7d is located 125 bytes after global variable 'ff_se_golomb_vlc_code' defined in 'ffmpeg/libavcodec/golomb.c:69' (0x5ea3925bcb00) of size 512
+SUMMARY: AddressSanitizer: global-buffer-overflow ffmpeg/libavcodec/put_golomb.h:47:22 in set_ue_golomb
+Shadow bytes around the buggy address:
+  0x5ea3925bca80: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9
+  0x5ea3925bcb00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x5ea3925bcb80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x5ea3925bcc00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x5ea3925bcc80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x5ea3925bcd00: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9[f9]
+  0x5ea3925bcd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x5ea3925bce00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x5ea3925bce80: f9 f9 f9 f9 f9 f9 f9 f9 00 00 00 00 00 00 00 00
+  0x5ea3925bcf00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x5ea3925bcf80: 00 00 00 00 00 00 00 00 f9 f9 f9 f9 f9 f9 f9 f9
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+Thread T1 (mux0:null) created by T0 here:
+    #0 0x5ea38e5aeac1 in pthread_create (ffmpeg/ffmpeg+0x7d9ac1) (BuildId: 01fe71041144e032cd4b5e0615f21d7859318758)
+    #1 0x5ea38e6a9337 in task_start ffmpeg/fftools/ffmpeg_sched.c:415:11
+    #2 0x5ea38e6b3247 in mux_task_start ffmpeg/fftools/ffmpeg_sched.c:1139:11
+    #3 0x5ea38e6a5591 in mux_init ffmpeg/fftools/ffmpeg_sched.c:1227:15
+    #4 0x5ea38e6a75eb in sch_start ffmpeg/fftools/ffmpeg_sched.c:1734:19
+    #5 0x5ea38e70686e in transcode ffmpeg/fftools/ffmpeg.c:896:11
+    #6 0x5ea38e70686e in main ffmpeg/fftools/ffmpeg.c:1031:11
+    #7 0x7189fe42a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7189fe42a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x5ea38e52aca4 in _start (ffmpeg/ffmpeg+0x755ca4) (BuildId: 01fe71041144e032cd4b5e0615f21d7859318758)
+
+==25==ABORTING

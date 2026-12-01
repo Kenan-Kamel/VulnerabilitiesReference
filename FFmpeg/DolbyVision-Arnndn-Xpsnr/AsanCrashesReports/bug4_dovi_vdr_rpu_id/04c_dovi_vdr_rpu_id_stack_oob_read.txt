@@ -1,0 +1,55 @@
+****** Bug 4 (variant): Dolby Vision RPU generator, vdr_rpu_id stack OOB read ******
+===== 04c variant DOVI vdr_rpu_id stack OOB read =====
+
+=================================================================
+==8==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x71566a400150 at pc 0x5e775885da57 bp 0x7ffd52a78f90 sp 0x7ffd52a78f88
+READ of size 8 at 0x71566a400150 thread T0
+    #0 0x5e775885da56 in ff_dovi_rpu_generate ffmpeg/libavcodec/dovi_rpuenc.c:604:10
+    #1 0x5e7758849066 in main harness/dovi_generate_vdrid_probe.c:82:15
+    #2 0x71566c22a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x71566c22a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x5e775876f4a4 in _start (/tmp/dovi_generate_vdrid_probe+0x474a4) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a)
+
+Address 0x71566a400150 is located in stack of thread T0 at offset 336 in frame
+    #0 0x5e775884892f in main harness/dovi_generate_vdrid_probe.c:38
+
+  This frame has 4 object(s):
+    [32, 40) 'metadata_size' (line 39)
+    [64, 72) 'out' (line 40)
+    [96, 100) 'out_size' (line 41)
+    [112, 336) 'ctx' (line 42) <== Memory access at offset 336 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow ffmpeg/libavcodec/dovi_rpuenc.c:604:10 in ff_dovi_rpu_generate
+Shadow bytes around the buggy address:
+  0x71566a3ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71566a3fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71566a3fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71566a400000: f1 f1 f1 f1 00 f2 f2 f2 00 f2 f2 f2 04 f2 00 00
+  0x71566a400080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x71566a400100: 00 00 00 00 00 00 00 00 00 00[f3]f3 f3 f3 f3 f3
+  0x71566a400180: f3 f3 f3 f3 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71566a400200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71566a400280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71566a400300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71566a400380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==8==ABORTING

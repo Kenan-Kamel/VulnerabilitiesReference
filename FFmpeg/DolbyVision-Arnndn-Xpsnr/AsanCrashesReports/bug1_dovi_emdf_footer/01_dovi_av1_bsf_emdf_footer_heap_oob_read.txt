@@ -1,0 +1,198 @@
+****** Bug 1: Dolby Vision AV1 dovi_rpu BSF, EMDF footer heap OOB read ******
+ffmpeg version git-2026-04-19-4af27ba Copyright (c) 2000-2026 the FFmpeg developers
+  built with Ubuntu clang version 18.1.3 (1ubuntu1)
+  configuration: --cc=clang --cxx=clang++ --extra-cflags='-fsanitize=address -fno-omit-frame-pointer -g -O1' --extra-ldflags='-fsanitize=address' --disable-x86asm --disable-doc --enable-small --disable-stripping
+  libavutil      60. 30.100 / 60. 30.100
+  libavcodec     62. 30.100 / 62. 30.100
+  libavformat    62. 13.102 / 62. 13.102
+  libavdevice    62.  4.100 / 62.  4.100
+  libavfilter    11. 15.101 / 11. 15.101
+  libswscale      9.  7.100 /  9.  7.100
+  libswresample   6.  4.100 /  6.  4.100
+Splitting the commandline.
+Reading option '-v' ... matched as option 'v' (set logging level) with argument 'trace'.
+Reading option '-i' ... matched as input url with argument 'reports/crashes/01_dovi_av1_bsf_heap_oob_read/proof/cli_mp4_poc/av1_dovi_cli_poc.mp4'.
+Reading option '-map' ... matched as option 'map' (set input stream mapping) with argument '0:v:0'.
+Reading option '-c' ... matched as option 'c' (select encoder/decoder ('copy' to copy stream without reencoding)) with argument 'copy'.
+Reading option '-bsf:v' ... matched as option 'bsf' (A comma-separated list of bitstream filters) with argument 'dovi_rpu'.
+Reading option '-f' ... matched as option 'f' (force container format (auto-detected otherwise)) with argument 'null'.
+Reading option '-' ... matched as output url.
+Finished splitting the commandline.
+Parsing a group of options: global .
+Applying option v (set logging level) with argument trace.
+Successfully parsed a group of options.
+Parsing a group of options: input url reports/crashes/01_dovi_av1_bsf_heap_oob_read/proof/cli_mp4_poc/av1_dovi_cli_poc.mp4.
+Successfully parsed a group of options.
+Opening an input file: reports/crashes/01_dovi_av1_bsf_heap_oob_read/proof/cli_mp4_poc/av1_dovi_cli_poc.mp4.
+[in#0 @ 0x517000000080] Opening 'reports/crashes/01_dovi_av1_bsf_heap_oob_read/proof/cli_mp4_poc/av1_dovi_cli_poc.mp4' for reading
+[file @ 0x5120000001c0] Setting default whitelist 'file,crypto,data'
+Probing mov,mp4,m4a,3gp,3g2,mj2 score:100 size:679
+[in#0 @ 0x517000000080] Format mov,mp4,m4a,3gp,3g2,mj2 probed with size=2048 and score=100
+[in#0 @ 0x517000000080] type:'ftyp' parent:'root' sz: 32 8 679
+[in#0 @ 0x517000000080] ISO: File Type Major Brand: isom
+[in#0 @ 0x517000000080] type:'mdat' parent:'root' sz: 32 40 679
+[in#0 @ 0x517000000080] type:'moov' parent:'root' sz: 615 72 679
+[in#0 @ 0x517000000080] type:'mvhd' parent:'moov' sz: 108 8 607
+[in#0 @ 0x517000000080] time scale = 90000
+[in#0 @ 0x517000000080] type:'trak' parent:'moov' sz: 499 116 607
+[in#0 @ 0x517000000080] type:'tkhd' parent:'trak' sz: 92 8 491
+[in#0 @ 0x517000000080] type:'mdia' parent:'trak' sz: 399 100 491
+[in#0 @ 0x517000000080] type:'mdhd' parent:'mdia' sz: 32 8 391
+[in#0 @ 0x517000000080] type:'hdlr' parent:'mdia' sz: 45 40 391
+[in#0 @ 0x517000000080] ctype=[0][0][0][0]
+[in#0 @ 0x517000000080] stype=vide
+[in#0 @ 0x517000000080] type:'minf' parent:'mdia' sz: 314 85 391
+[in#0 @ 0x517000000080] type:'vmhd' parent:'minf' sz: 20 8 306
+[in#0 @ 0x517000000080] type:'dinf' parent:'minf' sz: 36 28 306
+[in#0 @ 0x517000000080] type:'dref' parent:'dinf' sz: 28 8 28
+[in#0 @ 0x517000000080] Unknown dref type 0x206c7275 size 12
+[in#0 @ 0x517000000080] type:'stbl' parent:'minf' sz: 250 64 306
+[in#0 @ 0x517000000080] type:'stsd' parent:'stbl' sz: 146 8 242
+[in#0 @ 0x517000000080] size=130 4CC=av01 codec_type=0
+[in#0 @ 0x517000000080] type:'av1C' parent:'stsd' sz: 12 8 44
+[in#0 @ 0x517000000080] type:'dvvC' parent:'stsd' sz: 32 20 44
+[in#0 @ 0x517000000080] DOVI in dvcC/dvvC/dvwC box, version: 1.0, profile: 10, level: 9, rpu flag: 1, el flag: 0, bl flag: 1, compatibility id: 1, compression: 3
+[in#0 @ 0x517000000080] type:'stts' parent:'stbl' sz: 24 154 242
+[in#0 @ 0x517000000080] track[0].stts.entries = 1
+[in#0 @ 0x517000000080] sample_count=1, sample_duration=1
+[in#0 @ 0x517000000080] type:'stsc' parent:'stbl' sz: 28 178 242
+[in#0 @ 0x517000000080] track[0].stsc.entries = 1
+[in#0 @ 0x517000000080] type:'stsz' parent:'stbl' sz: 24 206 242
+[in#0 @ 0x517000000080] sample_size = 0 sample_count = 1
+[in#0 @ 0x517000000080] type:'stco' parent:'stbl' sz: 20 230 242
+[in#0 @ 0x517000000080] AVIndex stream 0, sample 0, offset 28, dts 0, size 24, distance 0, keyframe 1
+[in#0 @ 0x517000000080] on_parse_exit_offset=679
+[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x517000000080] Before avformat_find_stream_info() pos: 679 bytes read:679 seeks:0 nb_streams:1
+[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x517000000080] stream 0, sample 0, dts 0
+[av1 @ 0x519000000580] No sequence header available
+[av1 @ 0x519000000580] Total OBUs on this packet: 1.
+[av1 @ 0x519000000580] OBU idx:0, type:5, content available:1.
+[av1 @ 0x519000000580] No sequence header available
+[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x517000000080] stream 0: start_time: 0 duration: 0.0000111111
+[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x517000000080] format: start_time: 0 duration: 0.000011 (estimate from stream) bitrate=493818 kb/s
+[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x517000000080] Could not find codec parameters for stream 0 (Video: av1, 1 reference frame (av01 / 0x31307661), none, 16x16, 0/1, 17280 kb/s): unspecified pixel format
+Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x517000000080] After avformat_find_stream_info() pos: 64 bytes read:679 seeks:0 frames:1
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'reports/crashes/01_dovi_av1_bsf_heap_oob_read/proof/cli_mp4_poc/av1_dovi_cli_poc.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2mp41av01
+  Duration: 00:00:00.00, start: 0.000000, bitrate: 493818 kb/s
+  Stream #0:0[0x1](eng), 1, 1/90000: Video: av1, 1 reference frame (av01 / 0x31307661), none, 16x16, 0/1, 17280 kb/s, 90k fps, 90k tbr, 90k tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+    Side data:
+      DOVI configuration record: version: 1.0, profile: 10, level: 9, rpu flag: 1, el flag: 0, bl flag: 1, compatibility id: 1, compression: 3
+Successfully opened the file.
+Parsing a group of options: output url -.
+Applying option map (set input stream mapping) with argument 0:v:0.
+Parsing stream specifier: v:0
+Parsed media type: video; remainder: :0
+Parsed index: 0; remainder: 
+Applying option c (select encoder/decoder ('copy' to copy stream without reencoding)) with argument copy.
+Parsing stream specifier: 
+Applying option bsf:v (A comma-separated list of bitstream filters) with argument dovi_rpu.
+Parsing stream specifier: v
+Parsed media type: video; remainder: 
+Applying option f (force container format (auto-detected otherwise)) with argument null.
+Successfully parsed a group of options.
+Opening an output file: -.
+[out#0/null @ 0x511000000a40] Adding streams from explicit maps...
+[vost#0:0/copy @ 0x517000000780] Created video stream from input stream 0:0
+Successfully opened the file.
+Stream mapping:
+  Stream #0:0 -> #0:0 (copy)
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2mp41av01
+    encoder         : Lavf62.13.102
+  Stream #0:0(eng), 0, 1/90000: Video: av1, 1 reference frame (av01 / 0x31307661), none, 16x16, 0/1, q=2-31, 17280 kb/s, 90k fps, 90k tbr, 90k tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+    Side data:
+      DOVI configuration record: version: 1.0, profile: 10, level: 9, rpu flag: 1, el flag: 0, bl flag: 1, compatibility id: 1, compression: 1
+[out#0/null @ 0x511000000a40] Starting thread...
+[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x513000000200] Starting thread...
+Press [q] to stop, [?] for help
+[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x513000000200] EOF while reading input
+[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x513000000200] Terminating thread with return code 0 (success)
+=================================================================
+==12==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x509000004a93 at pc 0x5f7a5d3b6bca bp 0x70a800bfe8a0 sp 0x70a800bfe898
+READ of size 4 at 0x509000004a93 thread T1 (mux0:null)
+frame=    0 fps=0.0 q=-1.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.50    
+    #0 0x5f7a5d3b6bc9 in get_bits ffmpeg/libavcodec/get_bits.h:342:5
+    #1 0x5f7a5d3b4a22 in ff_dovi_rpu_parse ffmpeg/libavcodec/dovi_rpudec.c:401:27
+    #2 0x5f7a5d1efc17 in update_rpu ffmpeg/libavcodec/bsf/dovi_rpu.c:53:11
+    #3 0x5f7a5d1f0166 in dovi_rpu_update_fragment_av1 ffmpeg/libavcodec/bsf/dovi_rpu.c:156:15
+    #4 0x5f7a5d253610 in ff_cbs_bsf_generic_filter ffmpeg/libavcodec/cbs_bsf.c:91:11
+    #5 0x5f7a5c8221c6 in mux_packet_filter ffmpeg/fftools/ffmpeg_mux.c:333:19
+    #6 0x5f7a5c8221c6 in muxer_thread ffmpeg/fftools/ffmpeg_mux.c:438:15
+    #7 0x5f7a5c849c64 in task_wrapper ffmpeg/fftools/ffmpeg_sched.c:2694:11
+    #8 0x5f7a5c7b08bc in asan_thread_start(void*) asan_interceptors.cpp.o
+    #9 0x70a80369caa3 in start_thread nptl/pthread_create.c:447:8
+    #10 0x70a803729c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+0x509000004a93 is located 0 bytes after 19-byte region [0x509000004a80,0x509000004a93)
+allocated by thread T1 (mux0:null) here:
+    #0 0x5f7a5c7b38bb in posix_memalign (ffmpeg/ffmpeg+0x6d08bb) (BuildId: 417e8d32e7e985781653d7e116c06554aeb55233)
+    #1 0x5f7a5e3e6bbe in av_malloc ffmpeg/libavutil/mem.c:107:9
+    #2 0x5f7a5e3b9398 in av_buffer_alloc ffmpeg/libavutil/buffer.c:82:12
+    #3 0x5f7a5d22b103 in cbs_av1_read_metadata_itut_t35 ffmpeg/libavcodec/cbs_av1_syntax_template.c:2011:28
+    #4 0x5f7a5d22b103 in cbs_av1_read_metadata_obu ffmpeg/libavcodec/cbs_av1_syntax_template.c:2105:9
+    #5 0x5f7a5d22b103 in cbs_av1_read_unit ffmpeg/libavcodec/cbs_av1.c:985:19
+    #6 0x5f7a5d21cb67 in cbs_read_fragment_content ffmpeg/libavcodec/cbs.c:227:15
+    #7 0x5f7a5d21cb67 in cbs_read_data ffmpeg/libavcodec/cbs.c:295:12
+    #8 0x5f7a5d2535a0 in ff_cbs_bsf_generic_filter ffmpeg/libavcodec/cbs_bsf.c:77:11
+    #9 0x5f7a5c8221c6 in mux_packet_filter ffmpeg/fftools/ffmpeg_mux.c:333:19
+    #10 0x5f7a5c8221c6 in muxer_thread ffmpeg/fftools/ffmpeg_mux.c:438:15
+    #11 0x5f7a5c849c64 in task_wrapper ffmpeg/fftools/ffmpeg_sched.c:2694:11
+    #12 0x5f7a5c7b08bc in asan_thread_start(void*) asan_interceptors.cpp.o
+
+Thread T1 (mux0:null) created by T0 here:
+    #0 0x5f7a5c798745 in pthread_create (ffmpeg/ffmpeg+0x6b5745) (BuildId: 417e8d32e7e985781653d7e116c06554aeb55233)
+    #1 0x5f7a5c8448af in task_start ffmpeg/fftools/ffmpeg_sched.c:415:11
+    #2 0x5f7a5c84975a in mux_task_start ffmpeg/fftools/ffmpeg_sched.c:1139:11
+    #3 0x5f7a5c842f78 in mux_init ffmpeg/fftools/ffmpeg_sched.c:1227:15
+    #4 0x5f7a5c8442f9 in sch_start ffmpeg/fftools/ffmpeg_sched.c:1734:19
+    #5 0x5f7a5c8732dc in transcode ffmpeg/fftools/ffmpeg.c:896:11
+    #6 0x5f7a5c8732dc in main ffmpeg/fftools/ffmpeg.c:1031:11
+    #7 0x70a80362a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x70a80362a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x5f7a5c717f84 in _start (ffmpeg/ffmpeg+0x634f84) (BuildId: 417e8d32e7e985781653d7e116c06554aeb55233)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ffmpeg/libavcodec/get_bits.h:342:5 in get_bits
+Shadow bytes around the buggy address:
+  0x509000004800: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 fa fa
+  0x509000004880: fa fa fa fa fa fa fa fa 00 00 00 fa fa fa fa fa
+  0x509000004900: fa fa fa fa fa fa fa fa 00 00 00 fa fa fa fa fa
+  0x509000004980: fa fa fa fa fa fa fa fa 00 00 00 fa fa fa fa fa
+  0x509000004a00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x509000004a80: 00 00[03]fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x509000004b00: 00 00 00 00 00 00 fa fa fa fa fa fa fa fa fa fa
+  0x509000004b80: 00 00 00 fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x509000004c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x509000004c80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x509000004d00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==12==ABORTING

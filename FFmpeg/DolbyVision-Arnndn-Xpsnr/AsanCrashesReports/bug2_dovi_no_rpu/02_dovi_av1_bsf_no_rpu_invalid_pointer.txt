@@ -1,0 +1,38 @@
+****** Bug 2: Dolby Vision AV1 dovi_rpu BSF, no-RPU invalid pointer read ******
+===== 02 DOVI AV1 BSF no-metadata invalid payload =====
+
+[av1 @ 0x519000000580] No sequence header available
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==17==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000001 (pc 0x55eb712fa970 bp 0x79f38a1fea10 sp 0x79f38a1fe820 T1)
+==17==The signal is caused by a READ memory access.
+==17==Hint: address points to the zero page.
+    #0 0x55eb712fa970 in cbs_av1_write_metadata_itut_t35 ffmpeg/libavcodec/cbs_av1_syntax_template.c:2018:9
+    #1 0x55eb712fa970 in cbs_av1_write_metadata_obu ffmpeg/libavcodec/cbs_av1_syntax_template.c:2105:9
+    #2 0x55eb712fa970 in cbs_av1_write_obu ffmpeg/libavcodec/cbs_av1.c:1145:19
+    #3 0x55eb712e63e0 in cbs_write_unit_data ffmpeg/libavcodec/cbs.c:392:11
+    #4 0x55eb712e63e0 in ff_cbs_write_fragment_data ffmpeg/libavcodec/cbs.c:438:15
+    #5 0x55eb712e6bb0 in ff_cbs_write_packet ffmpeg/libavcodec/cbs.c:496:11
+    #6 0x55eb7131c641 in ff_cbs_bsf_generic_filter ffmpeg/libavcodec/cbs_bsf.c:95:11
+    #7 0x55eb708eb1c6 in mux_packet_filter ffmpeg/fftools/ffmpeg_mux.c:333:19
+    #8 0x55eb708eb1c6 in muxer_thread ffmpeg/fftools/ffmpeg_mux.c:438:15
+    #9 0x55eb70912c64 in task_wrapper ffmpeg/fftools/ffmpeg_sched.c:2694:11
+    #10 0x55eb708798bc in asan_thread_start(void*) asan_interceptors.cpp.o
+    #11 0x79f38cc9caa3 in start_thread nptl/pthread_create.c:447:8
+    #12 0x79f38cd29c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV ffmpeg/libavcodec/cbs_av1_syntax_template.c:2018:9 in cbs_av1_write_metadata_itut_t35
+Thread T1 (mux0:null) created by T0 here:
+    #0 0x55eb70861745 in pthread_create (ffmpeg/ffmpeg+0x6b5745) (BuildId: 417e8d32e7e985781653d7e116c06554aeb55233)
+    #1 0x55eb7090d8af in task_start ffmpeg/fftools/ffmpeg_sched.c:415:11
+    #2 0x55eb7091275a in mux_task_start ffmpeg/fftools/ffmpeg_sched.c:1139:11
+    #3 0x55eb7090bf78 in mux_init ffmpeg/fftools/ffmpeg_sched.c:1227:15
+    #4 0x55eb7090d2f9 in sch_start ffmpeg/fftools/ffmpeg_sched.c:1734:19
+    #5 0x55eb7093c2dc in transcode ffmpeg/fftools/ffmpeg.c:896:11
+    #6 0x55eb7093c2dc in main ffmpeg/fftools/ffmpeg.c:1031:11
+    #7 0x79f38cc2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x79f38cc2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x55eb707e0f84 in _start (ffmpeg/ffmpeg+0x634f84) (BuildId: 417e8d32e7e985781653d7e116c06554aeb55233)
+
+==17==ABORTING

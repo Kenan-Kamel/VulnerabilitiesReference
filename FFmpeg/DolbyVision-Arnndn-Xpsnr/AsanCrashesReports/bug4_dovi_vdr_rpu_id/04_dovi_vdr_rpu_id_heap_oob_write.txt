@@ -1,0 +1,59 @@
+****** Bug 4: Dolby Vision RPU generator, vdr_rpu_id heap OOB write ******
+===== 04 DOVI vdr_rpu_id generator heap OOB write =====
+
+=================================================================
+==6==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x522000001558 at pc 0x61371c652238 bp 0x7ffe7306ad10 sp 0x7ffe7306a4d0
+WRITE of size 5144 at 0x522000001558 thread T0
+    #0 0x61371c652237 in __asan_memcpy (/tmp/dovi_generate_vdrid_probe+0xe0237) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a)
+    #1 0x61371c69a883 in ff_dovi_rpu_generate ffmpeg/libavcodec/dovi_rpuenc.c:800:9
+    #2 0x61371c693066 in main harness/dovi_generate_vdrid_probe.c:82:15
+    #3 0x71da30e2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #4 0x71da30e2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #5 0x61371c5b94a4 in _start (/tmp/dovi_generate_vdrid_probe+0x474a4) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a)
+
+0x522000001558 is located 0 bytes after 5208-byte region [0x522000000100,0x522000001558)
+allocated by thread T0 here:
+    #0 0x61371c654ddb in posix_memalign (/tmp/dovi_generate_vdrid_probe+0xe2ddb) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a)
+    #1 0x61371c6e3e7c in av_malloc ffmpeg/libavutil/mem.c:107:9
+    #2 0x61371c6f3852 in av_refstruct_alloc_ext_c ffmpeg/libavutil/refstruct.c:109:11
+    #3 0x61371c693f82 in av_refstruct_alloc_ext ffmpeg/./libavutil/refstruct.h:97:12
+    #4 0x61371c693f82 in av_refstruct_allocz ffmpeg/./libavutil/refstruct.h:107:12
+    #5 0x61371c693f82 in ff_dovi_rpu_generate ffmpeg/libavcodec/dovi_rpuenc.c:605:30
+    #6 0x61371c693066 in main harness/dovi_generate_vdrid_probe.c:82:15
+    #7 0x71da30e2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x71da30e2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x61371c5b94a4 in _start (/tmp/dovi_generate_vdrid_probe+0x474a4) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow (/tmp/dovi_generate_vdrid_probe+0xe0237) (BuildId: e4fd36a61ff0f020235a56cd2b3e4d23f368cb4a) in __asan_memcpy
+Shadow bytes around the buggy address:
+  0x522000001280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x522000001300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x522000001380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x522000001400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x522000001480: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x522000001500: 00 00 00 00 00 00 00 00 00 00 00[fa]fa fa fa fa
+  0x522000001580: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x522000001600: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x522000001680: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x522000001700: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x522000001780: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==6==ABORTING
