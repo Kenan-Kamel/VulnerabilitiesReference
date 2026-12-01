@@ -24,7 +24,7 @@ are in [AsanCrashesReports](./AsanCrashesReports).
 
 | # | Vulnerability | Component | Type | CVSS 4.0 | CVSS 3.1 | Fix commit (master) |
 |---|---|---|---|---|---|---|
-| 1 | EMDF footer heap over-read | `libavcodec/dovi_rpudec.c`, `cbs_av1_syntax_template.c` | Heap OOB read (CWE-125) | 7.1 High | 6.5 Medium | [`e2bc6d88cd`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/e2bc6d88cd68184288c16570e04881c3a426a05a) |
+| 1 | EMDF footer heap over-read | `libavcodec/dovi_rpudec.c`, `cbs_av1_syntax_template.c` | Heap OOB read (CWE-125) | 5.3 Medium | 4.3 Medium | [`e2bc6d88cd`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/e2bc6d88cd68184288c16570e04881c3a426a05a) |
 | 2 | Missing RPU accepted as valid | `libavcodec/bsf/dovi_rpu.c` | Invalid pointer read (CWE-476) | 7.1 High | 6.5 Medium | [`534f16d866`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/534f16d866c732a85c34ac576d66d578669578f1) |
 | 3 | Unbounded type-2 RPU fields | `libavcodec/dovi_rpudec.c`, `dovi_rpuenc.c` | Global OOB read, integer overflow (CWE-125, CWE-190) | 7.1 High | 6.5 Medium | [`79e10e5196`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/79e10e51960f848b82c597c540087bcc66aa6e17), [`f1ed338541`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/f1ed338541d7596f5cd7721288049745ec5265f5) |
 | 4 | Unchecked `vdr_rpu_id` | `libavcodec/dovi_rpuenc.c` | Heap OOB write (CWE-787) | 7.7 High | 7.5 High | [`372a611913`](https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/372a611913e6e2ba3d0fe859a00934f974f7d003) |
@@ -53,8 +53,9 @@ attack vector, no privileges, user interaction required).
      "avcodec/cbs_av1: pad the ITU-T T.35 payload buffer"
    - Fix location: `libavcodec/cbs_av1_syntax_template.c`, `metadata_itut_t35()`: the
      payload buffer is allocated with `AV_INPUT_BUFFER_PADDING_SIZE` extra zeroed bytes
-   - CVSS 4.0: 7.1 High (`CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N`)
-   - CVSS 3.1: 6.5 Medium (`AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H`)
+   - Attack complexity: Low. One `ffmpeg` command on a crafted file reaches it: `ffmpeg -i crafted.mp4 -map 0:v:0 -c copy -bsf:v dovi_rpu -f null -`. It crashes reliably under ASan; in a normal build the few-byte over-read usually reads neighboring heap memory without crashing, so availability impact is rated Low.
+   - CVSS 4.0: 5.3 Medium (`CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N`)
+   - CVSS 3.1: 4.3 Medium (`AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L`)
    - Crashes: [bug1_dovi_emdf_footer](./AsanCrashesReports/bug1_dovi_emdf_footer)
 
 2. **Dolby Vision `dovi_rpu` bitstream filter: "no RPU" treated as valid**
@@ -69,6 +70,7 @@ attack vector, no privileges, user interaction required).
      "avcodec/bsf/dovi_rpu: handle update_rpu() returning no RPU"
    - Fix location: `libavcodec/bsf/dovi_rpu.c`, `dovi_rpu_update_fragment_hevc()` and
      `dovi_rpu_update_fragment_av1()` now handle the no-RPU case
+   - Attack complexity: Low. The same one-command `ffmpeg` path as bug 1 (`-bsf:v dovi_rpu` on a crafted AV1 file). It dereferences address `0x1`, so it crashes every build.
    - CVSS 4.0: 7.1 High (`CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N`)
    - CVSS 3.1: 6.5 Medium (`AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H`)
    - Crashes: [bug2_dovi_no_rpu](./AsanCrashesReports/bug2_dovi_no_rpu)
@@ -90,6 +92,7 @@ attack vector, no privileges, user interaction required).
    - Fix location: `libavcodec/dovi_rpudec.c` rejects partition counts outside
      1–65535; `libavcodec/dovi_rpuenc.c` validates partitions, pivots, polynomial and
      MMR orders and coefficient ranges before generation
+   - Attack complexity: Low. The same one-command `ffmpeg` path (`-bsf:v dovi_rpu` on a crafted file carrying a type-2 RPU).
    - CVSS 4.0: 7.1 High (`CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N`)
    - CVSS 3.1: 6.5 Medium (`AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H`)
    - Crashes: [bug3_dovi_type2_fields](./AsanCrashesReports/bug3_dovi_type2_fields)
@@ -108,6 +111,7 @@ attack vector, no privileges, user interaction required).
      "avcodec/dovi_rpuenc: validate vdr_rpu_id from the input metadata"
    - Fix location: `libavcodec/dovi_rpuenc.c`, `ff_dovi_rpu_generate()` rejects IDs
      above `DOVI_MAX_DM_ID` with `AVERROR_INVALIDDATA`
+   - Attack complexity: High (CVSS 3.1 `AC:H`, CVSS 4.0 `AT:P`). Not reachable from the `ffmpeg` command line in our testing; it needs an application that passes attacker-influenced Dolby Vision metadata to the encoder through the libavcodec API.
    - CVSS 4.0: 7.7 High (`CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N`)
    - CVSS 3.1: 7.5 High (`AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H`)
    - Crashes: [bug4_dovi_vdr_rpu_id](./AsanCrashesReports/bug4_dovi_vdr_rpu_id)
@@ -123,6 +127,7 @@ attack vector, no privileges, user interaction required).
      "avfilter/af_arnndn: pad the DCT input buffers to the read length"
    - Fix location: `libavfilter/af_arnndn.c`, `Ly` and `Exp` enlarged to
      `FFALIGN(NB_BANDS, 4)` entries with the extra entries zeroed
+   - Attack complexity: Low. One `ffmpeg` command with the filter on any audio input, e.g. `ffmpeg -i input.wav -af arnndn=m=model.rnnn -f null -`. No crafted input is needed, but the attacker also can't control the over-read.
    - CVSS 4.0: 5.3 Medium (`CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N`)
    - CVSS 3.1: 4.3 Medium (`AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L`)
    - Crashes: [bug5_arnndn](./AsanCrashesReports/bug5_arnndn)
@@ -144,6 +149,7 @@ attack vector, no privileges, user interaction required).
      "avfilter/vf_xpsnr: avoid a zero block size on small frames"
    - Fix location: `libavfilter/vf_xpsnr.c`, block size clamped with `FFMAX(1, ...)`
      in `get_wsse()` and `do_xpsnr()`
+   - Attack complexity: Low. One `ffmpeg` command with no input file at all (the reproducer above). Integer division by zero crashes every build with `SIGFPE`.
    - CVSS 4.0: 7.1 High (`CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N`)
    - CVSS 3.1: 6.5 Medium (`AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H`)
    - Crashes: [bug6_xpsnr](./AsanCrashesReports/bug6_xpsnr)
